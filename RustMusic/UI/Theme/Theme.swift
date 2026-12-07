@@ -293,6 +293,12 @@ extension UIFont {
     }
 }
 
+/// Agrandissement des tailles de texte pour la télé : le code garde les tailles d'iOS (15 pt pour
+/// le corps), affichées 1,9 fois plus grandes (29 pt, le corps de texte de tvOS), parce qu'une
+/// télé se regarde à trois mètres sur un écran de 1920 points de large. Les autres mesures
+/// (marges, cadres, icônes) sont données directement en points de télé.
+let tvTextScale: CGFloat = 1.9
+
 extension Font {
     /// Un style de texte de l'app, qui suit la taille de texte choisie dans iOS.
     static func rm(_ style: RMTextStyle) -> Font {
@@ -302,6 +308,7 @@ extension Font {
 
     /// Une police de l'app à une taille donnée (suit aussi la taille de texte d'iOS).
     static func rm(_ family: RMFamily = .text, size: CGFloat, weight: RMWeight = .regular, relativeTo: Font.TextStyle = .body) -> Font {
+        let size = size * tvTextScale
         // La taille de texte de l'app : la clé du cache et la mise à l'échelle lisent la même
         // (`UITraitCollection.current` n'est pas fiable pendant un calcul de vue SwiftUI)
         let category = UIApplication.shared.preferredContentSizeCategory
@@ -339,6 +346,6 @@ extension View {
     /// Police et interlettrage d'un style de l'app.
     func rmStyle(_ style: RMTextStyle) -> some View {
         let s = style.spec
-        return font(.rm(style)).tracking(s.tracking * s.size)
+        return font(.rm(style)).tracking(s.tracking * s.size * tvTextScale)
     }
 }

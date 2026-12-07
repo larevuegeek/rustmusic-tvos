@@ -129,7 +129,7 @@ struct RustMusicWordmark: View {
         music.foregroundColor = rm.accent
         return Text(rust + music)
             .font(.rm(.brand, size: fontSize, weight: .extraBold))
-            .tracking(-0.055 * fontSize)
+            .tracking(-0.055 * fontSize * tvTextScale)
             .lineLimit(1)
             .fixedSize()
             .accessibilityLabel(Text(verbatim: "RustMusic"))

@@ -139,13 +139,16 @@ private nonisolated final class ServerBrowser: @unchecked Sendable {
     }
 
     private static func format(_ host: NWEndpoint.Host) -> String? {
+        // L'URL ne porte pas l'interface (« %en0 ») : on la retire, comme sur Android. Une adresse
+        // IPv4 l'affiche aussi quand la connexion est liée à une interface (« 10.0.0.10%en0 »).
+        func withoutInterface(_ text: String) -> String {
+            text.split(separator: "%").first.map(String.init) ?? text
+        }
         switch host {
         case .ipv4(let address):
-            return "\(address)"
+            return withoutInterface("\(address)")
         case .ipv6(let address):
-            // L'URL ne porte pas l'interface (« %en0 ») : on la retire, comme sur Android
-            let text = "\(address)".split(separator: "%").first.map(String.init) ?? "\(address)"
-            return "[\(text)]"
+            return "[\(withoutInterface("\(address)"))]"
         case .name(let name, _):
             return name.hasSuffix(".") ? String(name.dropLast()) : name
         @unknown default:

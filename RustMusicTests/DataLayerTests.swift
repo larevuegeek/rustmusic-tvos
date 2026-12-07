@@ -22,9 +22,9 @@ struct DataLayerTests {
     }
 
     @Test func `le nom de l'appareil se lit hors du fil principal`() async {
-        // Lu d'abord par une requête, hors du fil principal : `UIDevice` y aurait planté
+        // Lu d'abord par une requête, hors du fil principal : le nom ne doit rien demander à `UIDevice`
         let name = await Task.detached { ApiClient.deviceName }.value
-        #expect(name == "Apple iPhone" || name == "Apple iPad" || name == "Apple iPod touch")
+        #expect(name == "Apple TV")
     }
 
     // MARK: - Décodage tolérant

@@ -14,11 +14,19 @@
 			remoteGlobalIDString = B10000000000000000000A01;
 			remoteInfo = RustMusic;
 		};
+		B1000000000000000000F003 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B10000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B10000000000000000000A01;
+			remoteInfo = RustMusic;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		B10000000000000000000B01 /* RustMusic.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RustMusic.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B10000000000000000000B02 /* RustMusicTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RustMusicTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B10000000000000000000B03 /* RustMusicUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RustMusicUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -45,6 +53,11 @@
 			path = RustMusicTests;
 			sourceTree = "<group>";
 		};
+		B10000000000000000000C03 /* RustMusicUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = RustMusicUITests;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -62,6 +75,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B10000000000000000000D03 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -70,6 +90,7 @@
 			children = (
 				B10000000000000000000C01 /* RustMusic */,
 				B10000000000000000000C02 /* RustMusicTests */,
+				B10000000000000000000C03 /* RustMusicUITests */,
 				B10000000000000000000003 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -79,6 +100,7 @@
 			children = (
 				B10000000000000000000B01 /* RustMusic.app */,
 				B10000000000000000000B02 /* RustMusicTests.xctest */,
+				B10000000000000000000B03 /* RustMusicUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -131,6 +153,29 @@
 			productReference = B10000000000000000000B02 /* RustMusicTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
+		B10000000000000000000A03 /* RustMusicUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B10000000000000000000F31 /* Build configuration list for PBXNativeTarget "RustMusicUITests" */;
+			buildPhases = (
+				B10000000000000000000D13 /* Sources */,
+				B10000000000000000000D03 /* Frameworks */,
+				B10000000000000000000D23 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B1000000000000000000F004 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				B10000000000000000000C03 /* RustMusicUITests */,
+			);
+			name = RustMusicUITests;
+			packageProductDependencies = (
+			);
+			productName = RustMusicUITests;
+			productReference = B10000000000000000000B03 /* RustMusicUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -145,6 +190,10 @@
 						CreatedOnToolsVersion = 27.2;
 					};
 					B10000000000000000000A02 = {
+						CreatedOnToolsVersion = 27.2;
+						TestTargetID = B10000000000000000000A01;
+					};
+					B10000000000000000000A03 = {
 						CreatedOnToolsVersion = 27.2;
 						TestTargetID = B10000000000000000000A01;
 					};
@@ -170,6 +219,7 @@
 			targets = (
 				B10000000000000000000A01 /* RustMusic */,
 				B10000000000000000000A02 /* RustMusicTests */,
+				B10000000000000000000A03 /* RustMusicUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -183,6 +233,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		B10000000000000000000D22 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B10000000000000000000D23 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -206,6 +263,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B10000000000000000000D13 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -213,6 +277,11 @@
 			isa = PBXTargetDependency;
 			target = B10000000000000000000A01 /* RustMusic */;
 			targetProxy = B1000000000000000000F001 /* PBXContainerItemProxy */;
+		};
+		B1000000000000000000F004 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B10000000000000000000A01 /* RustMusic */;
+			targetProxy = B1000000000000000000F003 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -374,6 +443,42 @@
 			};
 			name = Release;
 		};
+		B10000000000000000000F32 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = GPUUCQTUHB;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.rustmusic.ios.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 3;
+				TEST_TARGET_NAME = RustMusic;
+			};
+			name = Debug;
+		};
+		B10000000000000000000F33 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = GPUUCQTUHB;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.rustmusic.ios.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 3;
+				TEST_TARGET_NAME = RustMusic;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -400,6 +505,15 @@
 			buildConfigurations = (
 				B10000000000000000000F22 /* Debug */,
 				B10000000000000000000F23 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B10000000000000000000F31 /* Build configuration list for PBXNativeTarget "RustMusicUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B10000000000000000000F32 /* Debug */,
+				B10000000000000000000F33 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
