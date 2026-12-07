@@ -2,11 +2,82 @@ import Foundation
 import Testing
 @testable import RustMusic
 
-/// Logique des pages de détail : clés de listes, disques et sortie d'un album, genres d'un
-/// artiste. (Les paroles et la minuterie reviennent avec le lecteur, étape 4 du portage.)
+/// Logique des pages de détail et du lecteur : paroles synchronisées, minuterie, clés de listes,
+/// disques et sortie d'un album, genres d'un artiste.
 struct DetailScreensTests {
     private func track(_ id: String, disc: Int = 1, genre: String? = nil, tags: String? = nil) -> Track {
         Track(id: id, path: "/music/\(id).flac", title: id, genre: genre, discNumber: disc, tags: tags)
+    }
+
+    // MARK: Paroles
+
+    /// La recherche dichotomique donne la même ligne que l'ancien parcours linéaire
+    /// (`lastIndex { timeMs <= ms }`, 0 avant la première), égalités d'instant comprises.
+    @Test func lyricIndexMatchesLinearScan() {
+        var r = SeededRandom(seed: 42)
+        for count in [0, 1, 2, 3, 10, 57] {
+            var time: Int64 = Int64(r.next() % 5000)
+            let lines = (0..<count).map { i -> LyricLine in
+                // Des instants égaux de temps en temps (plusieurs horodatages pour une ligne)
+                if r.next() % 4 != 0 { time += Int64(r.next() % 4000) }
+                return LyricLine(timeMs: time, text: "l\(i)")
+            }
+            for ms in stride(from: Int64(-500), through: time + 2000, by: 137) {
+                let linear = max(0, lines.lastIndex { $0.timeMs <= ms } ?? 0)
+                #expect(lyricIndex(at: ms, in: lines) == linear, "count \(count), ms \(ms)")
+            }
+        }
+    }
+
+    @Test func lyricsTextPrefersSyncedAndSkipsBlank() throws {
+        func lyrics(_ synced: String?, _ plain: String?) throws -> Lyrics {
+            var json: [String: String] = [:]
+            json["synced"] = synced
+            json["plain"] = plain
+            return try JSONDecoder().decode(Lyrics.self, from: JSONSerialization.data(withJSONObject: json))
+        }
+        #expect(LyricsText(nil) == .empty)
+        #expect(try LyricsText(lyrics("[00:01.00]Un\n[00:02.50]Deux", "Un Deux")) == .synced([
+            LyricLine(timeMs: 1000, text: "Un"), LyricLine(timeMs: 2500, text: "Deux"),
+        ]))
+        #expect(try LyricsText(lyrics(" \n ", "Texte")) == .plain("Texte"))
+        #expect(try LyricsText(lyrics(nil, "  ")) == .empty)
+    }
+
+    // MARK: Minuterie
+
+    /// Au-delà de l'heure, l'arrondi des minutes au-dessus doit passer aux heures : 1:59:59
+    /// restantes s'affichaient « 1h00 ».
+    @Test func sleepShortCarriesRoundedMinutesIntoHours() {
+        #expect(SleepTimes.short(7199) == "2h00")
+        #expect(SleepTimes.short(7170) == "2h00")
+        #expect(SleepTimes.short(7140) == "1h59")
+        #expect(SleepTimes.short(3601) == "1h01")
+        #expect(SleepTimes.short(3600) == "1h00")
+        #expect(SleepTimes.short(3599) == "60")
+        #expect(SleepTimes.short(600) == "10")
+        #expect(SleepTimes.short(599) == "9:59")
+        #expect(SleepTimes.short(0.2) == "0:01")
+        #expect(SleepTimes.clock(5399.5) == "1:30:00")
+        #expect(SleepTimes.clock(59) == "0:59")
+    }
+
+    @Test func sleepLabelsAndSteps() {
+        #expect(SleepTimes.label(20) == "20 min")
+        #expect(SleepTimes.label(60) == "1 h")
+        #expect(SleepTimes.label(75) == "1 h 15")
+        #expect(SleepTimes.presetLabel(15) == "15 minutes")
+        #expect(SleepTimes.presetLabel(60) == "1 heure")
+        #expect(SleepTimes.presetLabel(90) == "1 h 30")
+        // 5 min jusqu'à 2 h, puis 15 min, dans les deux sens et dans les bornes
+        #expect(SleepTimes.stepUp(115) == 120)
+        #expect(SleepTimes.stepUp(120) == 135)
+        #expect(SleepTimes.stepDown(135) == 120)
+        #expect(SleepTimes.stepDown(120) == 115)
+        #expect(SleepTimes.stepUp(720) == 720)
+        #expect(SleepTimes.stepDown(5) == 5)
+        #expect(SleepTimes.clamp(1000) == 720)
+        #expect(SleepTimes.clamp(0) == 5)
     }
 
     // MARK: Clés de listes

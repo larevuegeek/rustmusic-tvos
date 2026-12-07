@@ -43,6 +43,8 @@ enum AppTab: String, CaseIterable, Identifiable, Hashable {
     case albums = "Albums", artists = "Artists", songs = "Songs", playlists = "Playlists", genres = "Genres", folders = "Folders"
     /// Réglages : en bas de la barre latérale de la télé (jamais un onglet choisi).
     case settings = "Settings"
+    /// Le lecteur, en tête de la barre latérale de la télé pendant une écoute (jamais un onglet choisi).
+    case nowPlaying = "NowPlaying"
 
     var id: String { rawValue }
 
@@ -59,6 +61,7 @@ enum AppTab: String, CaseIterable, Identifiable, Hashable {
         case .genres: String(localized: "Genres")
         case .folders: String(localized: "Dossiers")
         case .settings: String(localized: "Réglages")
+        case .nowPlaying: String(localized: "En lecture", comment: "Onglet du lecteur, pendant une écoute")
         }
     }
 
@@ -75,6 +78,7 @@ enum AppTab: String, CaseIterable, Identifiable, Hashable {
         case .genres: "guitars.fill"
         case .folders: "folder.fill"
         case .settings: "gearshape.fill"
+        case .nowPlaying: "waveform"
         }
     }
 
@@ -105,7 +109,7 @@ enum AppTab: String, CaseIterable, Identifiable, Hashable {
     static func from(_ names: [String]) -> [AppTab] {
         var seen = Set<AppTab>()
         let picked = names.compactMap { AppTab(rawValue: $0) }
-            .filter { $0 != .home && $0 != .settings && seen.insert($0).inserted }
+            .filter { $0 != .home && $0 != .settings && $0 != .nowPlaying && seen.insert($0).inserted }
             .prefix(max - 1)
         return picked.isEmpty ? defaults : [.home] + picked
     }

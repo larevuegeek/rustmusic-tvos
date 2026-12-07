@@ -68,6 +68,25 @@ struct ComponentsTests {
 
     // MARK: - Flou
 
+    // MARK: - Flou
+
+    @Test func leFlouSuitDesPaliers() throws {
+        #expect(BlurredArtwork.sigmaStep(radius: 36, scale: 3, longest: 0) == nil)
+        #expect(BlurredArtwork.sigmaStep(radius: 0, scale: 3, longest: 300) == nil)
+        // Le palier reste à moins de 2,5 % du flou exact
+        for longest in stride(from: 80.0, through: 900, by: 37) {
+            let exact = (0.57735 * 36 + 0.5 / 3) / longest
+            let step = try #require(BlurredArtwork.sigmaStep(radius: 36, scale: 3, longest: longest))
+            let approx = BlurredArtwork.relativeSigma(step: step)
+            #expect(abs(approx / exact - 1) < 0.026)
+        }
+        // Un en-tête qui s'étire de 300 à 450 pt ne passe que par une poignée de paliers
+        let steps = Set(stride(from: 300.0, through: 450, by: 1).compactMap {
+            BlurredArtwork.sigmaStep(radius: 36, scale: 3, longest: $0)
+        })
+        #expect(steps.count <= 10)
+    }
+
     // MARK: - Images
 
     @Test func lesPaliersDeDecodage() {

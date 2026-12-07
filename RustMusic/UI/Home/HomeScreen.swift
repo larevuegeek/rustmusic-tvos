@@ -90,9 +90,11 @@ struct HomeScreen: View {
 
     private func resume(_ data: HomeData) {
         guard let last = data.recent.first else { return }
-        // Déjà chargée dans le lecteur (en pause) : reprendre là où elle en est
+        // Déjà chargée dans le lecteur (en pause) : reprendre là où elle en est, lecteur ouvert
+        // (comme une écoute lancée)
         if player.currentPath == last.path {
             if !player.isPlaying { player.togglePlay() }
+            nav.playerOpen = true
             return
         }
         let repository = repository

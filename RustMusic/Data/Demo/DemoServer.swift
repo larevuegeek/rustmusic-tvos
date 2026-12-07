@@ -237,7 +237,12 @@ private nonisolated struct DemoState {
         case p == ["tags"]:
             guard let t = track(path: r.query["path"] ?? "") else { return .ok([:]) }
             return .ok(["album_artist": t.artist, "year": String(t.year), "total_tracks": catalog.tracks.count { $0.albumId == t.albumId }, "total_discs": 1])
-        case p == ["tags", "lyrics"]: return .done
+        case p == ["tags", "lyrics"]:
+            #if DEBUG
+            // Tests d'interface : des paroles synchronisées pour tous les morceaux
+            if ProcessInfo.processInfo.arguments.contains("-demoLyrics") { return .ok(["synced": demoLyrics]) }
+            #endif
+            return .done
 
         // Playlists
         case p.first == "playlists": return try playlistsRoute(Array(p.dropFirst()), r)
@@ -711,3 +716,25 @@ private nonisolated struct DemoState {
 private nonisolated extension Array {
     subscript(safe index: Int) -> Element? { indices.contains(index) ? self[index] : nil }
 }
+
+#if DEBUG
+/// Paroles synchronisées de démonstration (tests d'interface, `-demoLyrics`) : une ligne toutes
+/// les 6 s.
+private let demoLyrics: String = [
+    "La vapeur monte au-dessus de la tasse",
+    "Le jour se lève sur les toits mouillés",
+    "",
+    "On garde les mains autour du café",
+    "Et la radio murmure à voix basse",
+    "Les heures glissent sans se presser",
+    "Un rayon passe et s'en va sur la place",
+    "",
+    "Encore un peu, encore une gorgée",
+    "Le monde attendra bien qu'on se réveille",
+    "La ville bâille, le chat s'est installé",
+    "Sur le rebord, tout près du soleil",
+    "",
+    "La vapeur monte au-dessus de la tasse",
+    "Et la journée peut enfin commencer",
+].enumerated().map { i, line in String(format: "[%02d:%02d.00]%@", i * 6 / 60, i * 6 % 60, line) }.joined(separator: "\n")
+#endif

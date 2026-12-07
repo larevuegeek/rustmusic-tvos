@@ -51,6 +51,8 @@ final class Player {
     private(set) var upNext: [QueueEntry] = []
     /// Ce qui est déjà passé dans cette file, du plus ancien au plus récent.
     private(set) var played: [QueueEntry] = []
+    /// Compte les écoutes lancées (`play`) : la télé ouvre alors le lecteur plein écran.
+    private(set) var starts = 0
 
     /// La position (à part, pour ne redessiner que ce qui l'affiche).
     let clock = PlaybackClock()
@@ -133,6 +135,7 @@ final class Player {
 
     func play(_ tracks: [Track], startIndex: Int = 0, shuffle: Bool = false, startPosition: Double = 0) {
         guard !tracks.isEmpty else { return }
+        starts += 1
         command { await $0.play(tracks, startIndex: startIndex, shuffle: shuffle, startPosition: startPosition) }
     }
 

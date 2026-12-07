@@ -37,7 +37,8 @@ class RemoteTestCase: XCTestCase {
     /// Déplace le focus jusqu'à `target`, à la télécommande, dans la direction où il se trouve.
     func moveFocus(to target: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
         for _ in 0..<20 {
-            if target.hasFocus { return }
+            // Un menu (`Menu`) donne le focus à une vue de son bouton, au même cadre
+            if target.hasFocus || (focused.exists && focused.frame == target.frame) { return }
             // Pendant une transition (barre latérale qui s'ouvre), rien n'a le focus un instant
             guard focused.waitForExistence(timeout: 3) else { continue }
             let from = focused.frame, to = target.frame
@@ -69,9 +70,9 @@ class RemoteTestCase: XCTestCase {
         sleep(3)
     }
 
-    /// Lance la démo et attend l'accueil.
-    func launchDemo(file: StaticString = #filePath, line: UInt = #line) {
-        launch(["-demo"])
+    /// Lance la démo (avec les arguments de débogage `extra`) et attend l'accueil.
+    func launchDemo(_ extra: [String] = [], file: StaticString = #filePath, line: UInt = #line) {
+        launch(["-demo"] + extra)
         XCTAssert(button("Reprendre").waitForExistence(timeout: 45), "Accueil de la démo jamais affiché", file: file, line: line)
         sleep(2)
     }

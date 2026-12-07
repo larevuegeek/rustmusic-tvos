@@ -15,6 +15,19 @@ struct MainScaffold: View {
     var body: some View {
         @Bindable var nav = nav
         TabView(selection: tabSelection) {
+            // Pendant une écoute, le lecteur en tête de la barre latérale
+            if player.current != nil {
+                Tab(AppTab.nowPlaying.label, systemImage: AppTab.nowPlaying.icon, value: AppTab.nowPlaying) {
+                    // Seulement l'onglet ouvert : sinon un second lecteur suivrait la lecture
+                    // en coulisse, sous celui qui s'ouvre en plein écran
+                    if nav.tab == .nowPlaying {
+                        NavigationStack(path: nav.path(for: .nowPlaying)) {
+                            NowPlayingScreen(embedded: true)
+                                .navigationDestination(for: Route.self) { destination($0) }
+                        }
+                    }
+                }
+            }
             tab(.home)
             tab(.mixes)
             tab(.search)
@@ -24,6 +37,21 @@ struct MainScaffold: View {
             tab(.settings)
         }
         .tabViewStyle(.sidebarAdaptable)
+        // Une écoute lancée ouvre le lecteur plein écran ; Menu le referme et rend la page d'où
+        // elle est partie
+        .fullScreenCover(isPresented: $nav.playerOpen) { NowPlayingScreen() }
+        .onChange(of: player.starts) {
+            if nav.tab != .nowPlaying { nav.playerOpen = true }
+        }
+        // Plus rien en lecture (déconnexion) : l'onglet du lecteur disparaît
+        .onChange(of: player.current == nil) {
+            if player.current == nil {
+                nav.playerOpen = false
+                if nav.tab == .nowPlaying { nav.tab = .home }
+            }
+        }
+        // Lecture/pause de la télécommande, partout dans l'app
+        .onPlayPauseCommand { player.togglePlay() }
         .overlay(alignment: .top) { ReachBanner() }
         .overlay(alignment: .bottom) { ToastHost(toast: $nav.toast) }
         .environment(nav)
