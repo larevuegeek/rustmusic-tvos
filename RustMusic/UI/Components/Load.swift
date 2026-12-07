@@ -277,18 +277,19 @@ struct EmptyState: View {
     var body: some View {
         VStack(spacing: 0) {
             Image(systemName: icon)
-                .font(.system(size: 44, weight: .regular))
+                .font(.system(size: 84, weight: .regular))
                 .foregroundStyle(rm.tertiary)
-                .frame(height: 52)
+                .frame(height: 100)
             Text(title)
                 .rmStyle(.titleLarge)
                 .multilineTextAlignment(.center)
-                .padding(.top, 14)
+                .padding(.top, 26)
             Text(message)
                 .rmStyle(.bodyMedium)
                 .foregroundStyle(rm.secondary)
                 .multilineTextAlignment(.center)
-                .padding(.top, 6)
+                .frame(maxWidth: 1000)
+                .padding(.top, 10)
         }
         .frame(maxWidth: .infinity)
         .padding(.horizontal, 40)

@@ -28,6 +28,8 @@ enum Route: Hashable {
     case playlists
     /// Une section de la bibliothèque (Albums, Artists, Songs, Playlists, Genres, Folders).
     case section(String)
+    /// Un dossier de la bibliothèque (son chemin).
+    case folder(String)
     case settings
     /// Réglages : choix et ordre des onglets du bas.
     case tabsSettings
@@ -39,6 +41,8 @@ enum Route: Hashable {
 enum AppTab: String, CaseIterable, Identifiable, Hashable {
     case home = "Home", mixes = "Mixes", library = "Library", search = "Search"
     case albums = "Albums", artists = "Artists", songs = "Songs", playlists = "Playlists", genres = "Genres", folders = "Folders"
+    /// Réglages : en bas de la barre latérale de la télé (jamais un onglet choisi).
+    case settings = "Settings"
 
     var id: String { rawValue }
 
@@ -54,6 +58,7 @@ enum AppTab: String, CaseIterable, Identifiable, Hashable {
         case .playlists: String(localized: "Playlists")
         case .genres: String(localized: "Genres")
         case .folders: String(localized: "Dossiers")
+        case .settings: String(localized: "Réglages")
         }
     }
 
@@ -69,6 +74,7 @@ enum AppTab: String, CaseIterable, Identifiable, Hashable {
         case .playlists: "music.note.list"
         case .genres: "guitars.fill"
         case .folders: "folder.fill"
+        case .settings: "gearshape.fill"
         }
     }
 
@@ -99,7 +105,7 @@ enum AppTab: String, CaseIterable, Identifiable, Hashable {
     static func from(_ names: [String]) -> [AppTab] {
         var seen = Set<AppTab>()
         let picked = names.compactMap { AppTab(rawValue: $0) }
-            .filter { $0 != .home && seen.insert($0).inserted }
+            .filter { $0 != .home && $0 != .settings && seen.insert($0).inserted }
             .prefix(max - 1)
         return picked.isEmpty ? defaults : [.home] + picked
     }

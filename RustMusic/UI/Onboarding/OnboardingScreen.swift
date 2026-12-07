@@ -24,6 +24,8 @@ struct OnboardingScreen: View {
             m.restart()
             #if DEBUG
             if let step = OnboardingStep.launchArgument { m.go(step) }
+            // Tests d'interface : `-demo` entre directement dans la démo
+            if ProcessInfo.processInfo.arguments.contains("-demo") { m.startDemo() }
             #endif
         }
     }
