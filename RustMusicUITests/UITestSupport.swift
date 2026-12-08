@@ -34,8 +34,11 @@ class RemoteTestCase: XCTestCase {
         app.descendants(matching: .any).matching(NSPredicate(format: "hasFocus == true")).firstMatch
     }
 
-    /// Déplace le focus jusqu'à `target`, à la télécommande, dans la direction où il se trouve.
+    /// Déplace le focus jusqu'à `target`, à la télécommande : à la verticale d'abord, sauf si la
+    /// cible est sur la même ligne. Un appui qui n'a rien déplacé fait essayer l'autre axe, mais
+    /// jamais ← (au bord du contenu, ← ouvre la barre latérale).
     func moveFocus(to target: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
+        var stuck = false
         for _ in 0..<20 {
             // Un menu (`Menu`) donne le focus à une vue de son bouton, au même cadre
             if target.hasFocus || (focused.exists && focused.frame == target.frame) { return }
@@ -43,14 +46,19 @@ class RemoteTestCase: XCTestCase {
             guard focused.waitForExistence(timeout: 3) else { continue }
             let from = focused.frame, to = target.frame
             let dx = to.midX - from.midX, dy = to.midY - from.midY
-            if abs(dy) > abs(dx) {
+            let sameRow = from.minY < to.maxY && to.minY < from.maxY
+            var vertical = !sameRow
+            if stuck && (vertical ? dx > 1 : abs(dy) > 1) { vertical.toggle() }
+            if vertical {
                 remote.press(dy > 0 ? .down : .up)
             } else {
                 remote.press(dx > 0 ? .right : .left)
             }
             usleep(400_000)
+            stuck = focused.exists && focused.frame == from
         }
-        XCTFail("Focus jamais arrivé sur \(target)", file: file, line: line)
+        snap("echec-focus")
+        XCTFail("Focus jamais arrivé sur \(target) (focus sur \(focused))", file: file, line: line)
     }
 
     /// L'entrée de la barre latérale (une cellule, qui prend le focus) dont le libellé est `label`.

@@ -195,6 +195,24 @@ struct IconButton: View {
     }
 }
 
+/// « Épingler à l'accueil » d'un artiste ou d'une playlist : l'épingle pleine, en accent, quand
+/// c'est fait ; l'appui bascule.
+struct PinButton: View {
+    var pinned: Bool
+    var action: () -> Void
+
+    @Environment(\.palette) private var rm
+
+    var body: some View {
+        IconButton(
+            symbol: pinned ? "pin.fill" : "pin",
+            label: pinned ? String(localized: "Retirer de l'accueil") : String(localized: "Épingler à l'accueil"),
+            tint: pinned ? rm.accentText : nil,
+            action: action
+        )
+    }
+}
+
 /// En-tête d'un disque, dans la liste d'un album à plusieurs disques.
 struct DiscHeader: View {
     var number: Int

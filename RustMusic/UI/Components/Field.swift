@@ -68,6 +68,8 @@ struct Field: View {
                 }
             }
             .font(mono ? .rm(.mono, size: 16, weight: .semibold) : .rm(.bodyLarge))
+            // Survolé, le champ de tvOS devient une plaque claire : le texte passe en sombre
+            .foregroundStyle((focus ?? $ownFocus).wrappedValue ? Color.nightInk : rm.label)
             .keyboardType(keyboard)
             .textContentType(contentType)
             .textInputAutocapitalization(password ? .never : capitalization)

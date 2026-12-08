@@ -50,6 +50,8 @@ struct HomeScreen: View {
             }
             Shelf(String(localized: "Raccourcis"), items: shortcuts) { s in
                 ShortcutCard(shortcut: s) { open(s, data) }
+                    // Maintenir le bouton central : masquer le raccourci, ou désépingler
+                    .contextMenu { shortcutMenu(s) }
             }
             Shelf(String(localized: "Mix pour vous"), items: data.mixes) { MixCard(mix: $0, width: 300) }
             Shelf(String(localized: "Ajouts récents"), items: data.recentlyAdded) { AlbumCard(album: $0, width: 260) }
@@ -58,6 +60,48 @@ struct HomeScreen: View {
             }
             Shelf(String(localized: "Genres"), items: data.genres) { g in
                 GenreCard(name: g.name, covers: data.genreCovers[g.name] ?? [], tracks: g.tracks, width: 260)
+            }
+        }
+    }
+
+    /// Le menu d'un raccourci : le retirer de l'accueil (artiste ou playlist épinglés, pour tous
+    /// les appareils), ou le masquer (sur cette Apple TV seulement, pour ce profil).
+    @ViewBuilder
+    private func shortcutMenu(_ s: Shortcut) -> some View {
+        switch s.target {
+        case .artist(let library, let id) where s.key.hasPrefix("pin:artist"):
+            Button("Retirer de l'accueil", systemImage: "pin.slash") { unpinArtist(library: library, id: id) }
+        case .playlist(let id):
+            Button("Retirer de l'accueil", systemImage: "pin.slash") { unpinPlaylist(id) }
+        default:
+            EmptyView()
+        }
+        Button("Masquer", systemImage: "eye.slash", role: .destructive) {
+            let profil = store.session.profilId ?? 0
+            store.update { $0.hiddenShortcuts.insert(hiddenShortcutKey(profil: profil, key: s.key)) }
+            nav.show(String(localized: "Raccourci masqué · Réglages › Apparence pour le réafficher"))
+        }
+    }
+
+    private func unpinArtist(library: Int64, id: String) {
+        Task {
+            do {
+                // Le dépôt fait relire leurs épinglés à l'accueil
+                try await repository.setArtistPinned(library: library, id: id, pinned: false)
+                nav.show(String(localized: "Retiré de l'accueil", comment: "Un artiste"))
+            } catch {
+                nav.show(error.readable)
+            }
+        }
+    }
+
+    private func unpinPlaylist(_ id: Int64) {
+        Task {
+            do {
+                try await repository.setPlaylistPinned(id, pinned: false)
+                nav.show(String(localized: "Retirée de l'accueil", comment: "Une playlist"))
+            } catch {
+                nav.show(error.readable)
             }
         }
     }

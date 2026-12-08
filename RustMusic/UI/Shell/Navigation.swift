@@ -31,8 +31,6 @@ enum Route: Hashable {
     /// Un dossier de la bibliothèque (son chemin).
     case folder(String)
     case settings
-    /// Réglages : choix et ordre des onglets du bas.
-    case tabsSettings
 }
 
 /// Les onglets possibles de la barre du bas : nom, icône, page de départ et description (réglages).

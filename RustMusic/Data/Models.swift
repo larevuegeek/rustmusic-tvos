@@ -357,3 +357,11 @@ nonisolated struct Lyrics: Decodable, Sendable, Hashable {
         trackId = c.string(.trackId); plain = c.o(.plain); synced = c.o(.synced); source = c.o(.source)
     }
 }
+
+nonisolated extension Array where Element == Library {
+    /// La bibliothèque active : celle de la session, sinon celle par défaut du serveur, sinon la
+    /// première ; nil pour une liste vide.
+    func active(_ chosen: Int64?) -> Library? {
+        first { $0.id == chosen } ?? first { $0.isDefault } ?? first
+    }
+}

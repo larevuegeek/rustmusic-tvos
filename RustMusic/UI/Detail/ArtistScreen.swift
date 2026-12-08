@@ -42,9 +42,12 @@ struct LoadedArtist {
     var meta: String
     /// Les artistes similaires montrés (sans les « Various Artists »), dix au plus.
     var similar: [Artist]
+    /// Épinglé à l'accueil.
+    var pinned: Bool
 
-    init(page: ArtistPage) {
+    init(page: ArtistPage, pinned: Bool) {
         self.page = page
+        self.pinned = pinned
         shelves = ArtistShelf.allCases.map { ($0, $0.albums(page)) }.filter { !$0.1.isEmpty }
         let played = page.topTracks.filter { $0.playCount > 0 }
         let playedIds = Set(played.map(\.id))
@@ -96,7 +99,11 @@ struct ArtistScreen: View {
             .scrollClipDisabled()
         }
         .background { CoverBackdrop(path: image, seed: artist?.name ?? id) }
-        .load(loader, id: id, library: false) { LoadedArtist(page: try await repository.artistPage(library: library, id: id)) }
+        .load(loader, id: id, library: false) {
+            async let pins = repository.pins(library: library)
+            let page = try await repository.artistPage(library: library, id: id)
+            return LoadedArtist(page: page, pinned: await pins.contains { $0.kind.hasPrefix("artist") && $0.id == page.artist.id })
+        }
         // Le portrait manquant est cherché en ligne à la visite (le serveur ne remplace jamais un portrait posé)
         .task(id: artist?.id) {
             guard let artist, (artist.thumbnailPath ?? "").trimmingCharacters(in: .whitespaces).isEmpty else { return }
@@ -117,6 +124,8 @@ struct ArtistScreen: View {
                         player.play(tracks)
                     } onShuffle: {
                         player.play(tracks, shuffle: true)
+                    } extra: {
+                        PinButton(pinned: a.pinned) { togglePin(a) }
                     }
                     // Les genres de l'artiste, qui ouvrent leur page
                     if !a.genres.isEmpty {
@@ -131,6 +140,25 @@ struct ArtistScreen: View {
             .focusSection()
         }
         .padding(.top, 20)
+    }
+
+    /// Épingle l'artiste à l'accueil (ou l'en retire) : tout de suite à l'écran, puis sur le
+    /// serveur ; le dépôt fait relire leurs épinglés à l'accueil.
+    private func togglePin(_ a: LoadedArtist) {
+        let on = !a.pinned
+        let id = a.page.artist.id
+        loader.update { $0.pinned = on }
+        Task {
+            do {
+                try await repository.setArtistPinned(library: library, id: id, pinned: on)
+                nav.show(on
+                    ? String(localized: "Épinglé à l'accueil", comment: "Un artiste")
+                    : String(localized: "Retiré de l'accueil", comment: "Un artiste"))
+            } catch {
+                loader.update { $0.pinned = !on }
+                nav.show(error.readable)
+            }
+        }
     }
 
     /// Les plus écoutés s'il y a des écoutes, sinon les premiers titres, en deux colonnes ;

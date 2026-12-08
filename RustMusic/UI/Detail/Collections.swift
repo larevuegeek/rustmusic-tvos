@@ -126,6 +126,7 @@ struct PlaylistScreen: View {
     var id: Int64
 
     @Environment(Repository.self) private var repository
+    @Environment(Navigator.self) private var nav
     @Environment(\.palette) private var rm
     @State private var loader = Loader<PlaylistPage>()
 
@@ -144,10 +145,33 @@ struct PlaylistScreen: View {
             emptyMessage: String(localized: "Ajoutez-y des titres depuis l'app iPhone ou l'interface web."), emptyIcon: icon
         ) { list in
             ListArt(tracks: list, color: color, icon: icon, seed: playlist?.name ?? "playlist")
+        } extra: {
+            if let playlist {
+                PinButton(pinned: playlist.pinned) { togglePin(playlist) }
+            }
         }
         .load(loader, id: id, version: repository.playlistsVersion, library: false) {
             let (p, t) = try await repository.playlist(id)
             return PlaylistPage(playlist: p, tracks: t)
+        }
+    }
+
+    /// Épingle la playlist à l'accueil (ou l'en retire) : tout de suite à l'écran ; le dépôt fait
+    /// relire les playlists ensuite.
+    private func togglePin(_ playlist: Playlist) {
+        let pinned = playlist.pinned
+        let id = playlist.id
+        loader.update { $0.playlist.pinned = !pinned }
+        Task {
+            do {
+                try await repository.setPlaylistPinned(id, pinned: !pinned)
+                nav.show(pinned
+                    ? String(localized: "Retirée de l'accueil", comment: "Une playlist")
+                    : String(localized: "Épinglée à l'accueil", comment: "Une playlist"))
+            } catch {
+                loader.update { $0.playlist.pinned = pinned }
+                nav.show(error.readable)
+            }
         }
     }
 }
@@ -197,6 +221,15 @@ struct MixScreen: View {
             IconButton(symbol: "arrow.triangle.2.circlepath", label: String(localized: "Nouveau tirage", comment: "Tirer le mix à nouveau")) {
                 round += 1
                 nav.show(String(localized: "Nouveau tirage", comment: "Un mix vient d'être tiré à nouveau"))
+            }
+            if let tracks = loader.value, !tracks.isEmpty {
+                IconButton(symbol: Glyphs.addToPlaylist, label: String(localized: "Garder en playlist", comment: "Action : enregistrer le tirage actuel du mix dans une nouvelle playlist")) {
+                    Task { await keepMix(title: route.title, tracks: tracks, repository: repository, nav: nav) }
+                }
+            }
+            // Vos mix : modifier les ingrédients
+            if let id = route.playlist {
+                IconButton(symbol: "slider.horizontal.3", label: String(localized: "Modifier le mix")) { nav.open(.mixEditor(id: id)) }
             }
         }
         .load(

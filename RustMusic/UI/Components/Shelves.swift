@@ -92,6 +92,8 @@ struct CardGrid<Items: RandomAccessCollection, Cell: View>: View where Items.Ele
 struct PosterCard<Art: View>: View {
     var title: String
     var subtitle: String?
+    /// Une troisième ligne, plus discrète (« 12 titres · 48 min » sous les artistes d'un mix).
+    var detail: String? = nil
     var width: CGFloat
     var round: Bool = false
     var badge: Quality? = nil
@@ -123,6 +125,13 @@ struct PosterCard<Art: View>: View {
                     .rmStyle(.bodySmall)
                     .foregroundStyle(rm.secondary)
                     .padding(.top, 4)
+                    if let detail {
+                        Text(detail)
+                            .rmStyle(.bodySmall)
+                            .foregroundStyle(rm.tertiary)
+                            .lineLimit(1)
+                            .padding(.top, 2)
+                    }
                 }
                 .frame(width: width, alignment: round ? .center : .leading)
                 .multilineTextAlignment(round ? .center : .leading)
@@ -248,20 +257,35 @@ struct GenreCard: View {
 }
 
 /// Un mix : ses pochettes sous un voile de sa teinte, son nom en grand dessus.
+///
+/// `showsDraw` (onglet Mix) : la carte montre le tirage du jour, `draw` : ses pochettes, ses
+/// artistes principaux, puis le compte et la durée ; « Tirage en cours… » tant qu'il n'est pas
+/// arrivé.
 struct MixCard: View {
     var mix: Mix
     var width: CGFloat = 300
+    var showsDraw = false
+    var draw: MixDraw?
 
     @Environment(Navigator.self) private var nav
 
     var body: some View {
         let tint = Color.hsv(mix.hue, 0.6, 0.45)
-        PosterCard(title: mix.title, subtitle: mix.subtitle, width: width) {
+        let (covers, subtitle, detail): ([String], String, String?) =
+            if !showsDraw {
+                (mix.covers, mix.subtitle, nil)
+            } else if let draw {
+                draw.preview.map { ($0.covers.isEmpty ? mix.covers : $0.covers, $0.artists, $0.meta) }
+                    ?? (mix.covers, String(localized: "Pas assez de titres"), nil)
+            } else {
+                (mix.covers, String(localized: "Tirage en cours…"), nil)
+            }
+        PosterCard(title: mix.title, subtitle: subtitle, detail: detail, width: width) {
             ZStack(alignment: .bottomLeading) {
-                if mix.covers.isEmpty {
+                if covers.isEmpty {
                     LinearGradient(colors: [Color.hsv(mix.hue, 0.55, 0.6), Color.hsv(mix.hue + 30, 0.6, 0.25)], startPoint: .topLeading, endPoint: .bottomTrailing)
                 } else {
-                    Mosaic(mix.covers, seed: mix.title, shape: .square)
+                    Mosaic(covers, seed: mix.title, shape: .square)
                     LinearGradient(colors: [tint.opacity(0.25), tint.opacity(0.92)], startPoint: .top, endPoint: .bottom)
                 }
                 VStack(alignment: .leading, spacing: 6) {

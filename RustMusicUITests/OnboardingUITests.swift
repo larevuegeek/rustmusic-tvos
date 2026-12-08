@@ -16,14 +16,20 @@ final class OnboardingUITests: RemoteTestCase {
         snap("02-serveur-focus-demo")
         remote.press(.select)
 
-        // L'accueil de l'app, puis Réglages dans la barre latérale, et la déconnexion
+        // L'accueil de l'app, puis Réglages › Profil, et la déconnexion (confirmée)
         XCTAssert(button("Reprendre").waitForExistence(timeout: 15))
         sleep(2)
         snap("03-app-demo")
         openTab("Réglages")
         let signOut = button("Se déconnecter")
         XCTAssert(signOut.waitForExistence(timeout: 5))
+        // → d'abord : descendre dans la colonne des panneaux changerait de panneau
+        press(.right)
         moveFocus(to: signOut)
+        remote.press(.select)
+        let confirm = app.alerts.buttons["Se déconnecter"].firstMatch
+        XCTAssert(confirm.waitForExistence(timeout: 5), "Pas de confirmation")
+        moveFocus(to: confirm)
         remote.press(.select)
         XCTAssert(demo.waitForExistence(timeout: 10))
     }

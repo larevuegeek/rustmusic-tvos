@@ -197,4 +197,13 @@ struct ComponentsTests {
         cache.write(url, bytes)
         #expect(cache.read(url) == bytes)
     }
+    @Test func laBibliothequeActive() throws {
+        let a = try library(#"{"id": 1, "name": "A"}"#)
+        let b = try library(#"{"id": 2, "name": "B", "is_default": true}"#)
+        #expect([a, b].active(1) == a)
+        #expect([a, b].active(nil) == b)
+        #expect([a, b].active(99) == b)
+        #expect([a].active(99) == a)
+        #expect([Library]().active(nil) == nil)
+    }
 }

@@ -183,4 +183,22 @@ struct BrowseScreensTests {
         #expect(SmartVocabulary().fieldGroups.isEmpty)
     }
 
+    @Test func jourDuTirageGardeSuitLaLangue() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = .current
+        let day = try #require(calendar.date(from: DateComponents(year: 2026, month: 12, day: 5)))
+        // En français, le rendu d'avant (« d MMM yyyy » figé en fr_FR), comme Android
+        #expect(mixKeptDay(day, locale: Locale(identifier: "fr_FR")) == "5 déc. 2026")
+        let july = try #require(calendar.date(from: DateComponents(year: 2026, month: 7, day: 14)))
+        #expect(mixKeptDay(july, locale: Locale(identifier: "fr_FR")) == "14 juil. 2026")
+        // Ailleurs, l'ordre et les abréviations de la langue
+        #expect(mixKeptDay(day, locale: Locale(identifier: "en_US")) == "Dec 5, 2026")
+    }
+
+    @Test func tirageVideSansApercu() {
+        #expect(MixDraw([]).preview == nil)
+        let draw = MixDraw([Track(id: "1", path: "/1", title: "Un", artist: "A", duration: 60)])
+        #expect(draw.preview?.artists == "A")
+        #expect(draw.tracks.count == 1)
+    }
 }

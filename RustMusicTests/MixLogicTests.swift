@@ -160,4 +160,20 @@ struct MixLogicTests {
         #expect(mixPreviewHeadline(hasRules: true, count: 1) == "1 titre suit ces ingrédients")
         #expect(mixPreviewHeadline(hasRules: true, count: 42) == "42 titres suivent ces ingrédients")
     }
+    @Test func `l'aperçu d'un tirage`() {
+        let tracks = [
+            track("1", artist: "Miles Davis", duration: 600, thumbnail: "a"),
+            track("2", artist: "Miles Davis", duration: 600, thumbnail: "a"),
+            track("3", artist: "Bill Evans", duration: 600, thumbnail: "b"),
+            track("4", artist: "Coltrane", duration: 600, thumbnail: "c"),
+            track("5", artist: "Abbey Lincoln", duration: 600, thumbnail: "d"),
+            track("6", artist: " ", duration: 600, thumbnail: "e"),
+        ]
+        let p = mixPreview(tracks)
+        #expect(p.covers == ["a", "b", "c", "d"])
+        // Le plus présent d'abord, puis par ordre alphabétique
+        #expect(p.artists == "Miles Davis, Abbey Lincoln, Bill Evans et d'autres")
+        #expect(p.meta == "6 titres · 1 h 0 min")
+        #expect(mixPreview([track("1", artist: "Coltrane")]).artists == "Coltrane")
+    }
 }

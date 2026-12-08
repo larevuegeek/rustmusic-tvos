@@ -108,7 +108,7 @@ struct MainScaffold: View {
         case .section(let s): LibrarySection(section: s)
         case .folder(let path): FoldersScreen(path: path)
         case .settings: SettingsScreen()
-        case .mixEditor, .tabsSettings: ComingSoon()
+        case .mixEditor(let id): MixEditorScreen(id: id)
         }
     }
 }
@@ -126,43 +126,6 @@ struct LibrarySection: View {
         case .folders: FoldersScreen(path: nil)
         default: AlbumsScreen()
         }
-    }
-}
-
-/// Réglages (provisoire, étape 3 du portage) : le profil ouvert, le serveur, et la déconnexion.
-struct SettingsScreen: View {
-    @Environment(AppContainer.self) private var app
-    @Environment(SessionStore.self) private var store
-    @Environment(\.profil) private var profil
-    @Environment(\.palette) private var rm
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 40) {
-            ScreenTitle(String(localized: "Réglages"))
-            VStack(alignment: .leading, spacing: 12) {
-                Text(profil?.name ?? "…")
-                    .rmStyle(.headlineMedium)
-                    .foregroundStyle(rm.label)
-                Text(store.session.serverName ?? store.session.serverUrl ?? "")
-                    .rmStyle(.bodyLarge)
-                    .foregroundStyle(rm.secondary)
-            }
-            GhostButton(String(localized: "Se déconnecter"), icon: "rectangle.portrait.and.arrow.right") { app.signOut() }
-                .fixedSize()
-            Spacer()
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-    }
-}
-
-/// Un écran qui n'est pas encore porté sur la télé.
-struct ComingSoon: View {
-    var body: some View {
-        EmptyState(
-            String(localized: "Bientôt sur Apple TV"),
-            message: String(localized: "Cet écran arrive dans une prochaine version."),
-            icon: "sparkles.tv"
-        )
     }
 }
 
