@@ -1,0 +1,41 @@
+RustMusic en Apple TV: toda la música de tu RustMusic Server en la pantalla grande y en el equipo de alta fidelidad del salón. RustMusic Server es el servidor de música libre que instalas en tu NAS o en tu ordenador; tu música se queda en casa y la app la reproduce directamente desde tu servidor, con su calidad original.
+
+TU MÚSICA, TAL COMO SE GRABÓ
+• FLAC, ALAC y WAV reproducidos tal cual, hasta Hi-Res de 24 bits
+• DSD y SACD convertidos al vuelo por tu servidor
+• Formato, resolución y frecuencia de cada canción a la vista
+• Normalización del volumen (ReplayGain)
+
+PENSADA PARA LA TELE
+• Todo se controla con el Siri Remote, reproducir y pausar incluidos
+• Un reproductor a pantalla completa, con la portada en grande y letras sincronizadas
+• Mantén pulsada una canción, un mix o un atajo para ver sus acciones
+
+UN INICIO QUE TE CONOCE
+• Retoma la escucha donde la dejaste
+• Tus atajos: canciones que te gustan, artistas y playlists fijados
+• Mixes renovados cada día: géneros del día, canciones olvidadas, Hi-Res, aleatorio
+• Crea tus propios mixes con tus ingredientes
+
+TODA TU BIBLIOTECA
+• Álbumes, artistas, canciones, playlists, géneros y carpetas
+• Búsqueda instantánea, con tu historial de búsquedas
+• Varias bibliotecas y varios perfiles
+
+UN REPRODUCTOR COMPLETO
+• Cola editable, letras sincronizadas, ficha de la canción
+• Temporizador de apagado
+• Escucha en los dispositivos de tu red: AirPlay, UPnP/DLNA, Sonos
+• Registro de escuchas con Last.fm y ListenBrainz, vinculado escaneando un código QR con tu teléfono
+
+FÁCIL DE CONECTAR
+• Tu servidor se detecta solo en la red
+• O conéctate con su dirección o un código de vinculación
+
+RESPETA TU PRIVACIDAD
+La app solo se comunica con tu servidor. Sin cuenta con nosotros, sin anuncios, sin estadísticas, sin rastreo.
+
+¿AÚN NO TIENES SERVIDOR?
+Elige «Probar la demo» para descubrir la app con una biblioteca de ejemplo. Para instalar RustMusic Server (Windows, macOS, Linux, Docker, NAS), visita rustmusic.dev.
+
+RustMusic necesita RustMusic Server para reproducir tu propia música.

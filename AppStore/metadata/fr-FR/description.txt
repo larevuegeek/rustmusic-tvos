@@ -1,0 +1,41 @@
+RustMusic sur Apple TV : toute la musique de votre serveur RustMusic Server sur le grand écran et la chaîne hi-fi du salon. RustMusic Server est le serveur musical libre que vous installez sur votre NAS ou votre ordinateur ; votre musique reste chez vous, et l'app la lit directement depuis votre serveur, en qualité d'origine.
+
+VOTRE MUSIQUE, TELLE QU'ELLE A ÉTÉ ENREGISTRÉE
+• FLAC, ALAC et WAV lus tels quels, jusqu'au Hi-Res 24 bits
+• DSD et SACD convertis à la volée par votre serveur
+• Format, résolution et fréquence affichés pour chaque morceau
+• Normalisation du volume (ReplayGain)
+
+PENSÉE POUR LA TÉLÉ
+• Tout se pilote à la Siri Remote, lecture et pause comprises
+• Un lecteur plein écran, avec la pochette en grand et les paroles synchronisées
+• Un appui long sur un titre, un mix ou un raccourci ouvre ses actions
+
+UN ACCUEIL QUI VOUS CONNAÎT
+• Reprenez l'écoute là où vous l'aviez laissée
+• Vos raccourcis : titres aimés, artistes et playlists épinglés
+• Des mix renouvelés chaque jour : genres du jour, titres oubliés, Hi-Res, au hasard
+• Créez vos propres mix à partir de vos ingrédients
+
+TOUTE VOTRE BIBLIOTHÈQUE
+• Albums, artistes, morceaux, playlists, genres et dossiers
+• Recherche instantanée, avec l'historique de vos recherches
+• Plusieurs bibliothèques et plusieurs profils
+
+UN LECTEUR COMPLET
+• File d'attente modifiable, paroles synchronisées, fiche du morceau
+• Minuterie de mise en veille
+• Écoute sur les appareils de votre réseau : AirPlay, UPnP/DLNA, Sonos
+• Suivi d'écoute avec Last.fm et ListenBrainz, relié en scannant un QR code avec votre téléphone
+
+SIMPLE À CONNECTER
+• Votre serveur est détecté tout seul sur le réseau
+• Ou connectez-vous avec son adresse ou un code d'appairage
+
+RESPECTUEUX DE VOTRE VIE PRIVÉE
+L'app ne communique qu'avec votre serveur. Pas de compte chez nous, pas de publicité, pas de statistiques, pas de pistage.
+
+PAS ENCORE DE SERVEUR ?
+Choisissez « Essayer la démo » pour découvrir l'app avec une bibliothèque d'exemple. Pour installer RustMusic Server (Windows, macOS, Linux, Docker, NAS), rendez-vous sur rustmusic.dev.
+
+RustMusic nécessite RustMusic Server pour lire votre propre musique.

@@ -371,7 +371,6 @@ private struct SearchTopResult: View {
                 }
                 .fixedSize()
             }
-            .focusSection()
         }
         .padding(40)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -380,6 +379,9 @@ private struct SearchTopResult: View {
                 .clipShape(RoundedRectangle(cornerRadius: 44, style: .continuous))
         }
         .overlay(RoundedRectangle(cornerRadius: 44, style: .continuous).strokeBorder(.white.opacity(0.08), lineWidth: 1.5))
+        // Sur toute la largeur du bandeau : ↓ depuis n'importe quel filtre (même « Tout », à
+        // gauche des boutons) entre dans le bandeau au lieu de sauter aux albums
+        .focusSection()
     }
 }
 

@@ -1,0 +1,41 @@
+RustMusic auf dem Apple TV: die ganze Musik deines RustMusic Servers auf dem großen Bildschirm und der Hi-Fi-Anlage im Wohnzimmer. RustMusic Server ist der freie Musikserver, den du auf deinem NAS oder Computer installierst; deine Musik bleibt bei dir, und die App spielt sie direkt von deinem Server, in Originalqualität.
+
+DEINE MUSIK, SO WIE SIE AUFGENOMMEN WURDE
+• FLAC, ALAC und WAV unverändert abgespielt, bis Hi-Res mit 24 Bit
+• DSD und SACD werden von deinem Server live umgewandelt
+• Format, Auflösung und Abtastrate für jeden Titel angezeigt
+• Lautstärkeausgleich (ReplayGain)
+
+FÜR DEN FERNSEHER GEMACHT
+• Alles lässt sich mit der Siri Remote steuern, auch Wiedergabe und Pause
+• Ein Vollbild-Player mit großem Cover und synchronisierten Songtexten
+• Halte einen Titel, einen Mix oder eine Verknüpfung gedrückt, um die Aktionen zu sehen
+
+EIN STARTBILDSCHIRM, DER DICH KENNT
+• Hör genau dort weiter, wo du aufgehört hast
+• Deine Verknüpfungen: Lieblingstitel, angeheftete Künstler und Playlists
+• Täglich neue Mixe: Genres des Tages, vergessene Titel, Hi-Res, Zufall
+• Stell eigene Mixe aus deinen Zutaten zusammen
+
+DEINE GANZE BIBLIOTHEK
+• Alben, Künstler, Titel, Playlists, Genres und Ordner
+• Sofortsuche, mit deinem Suchverlauf
+• Mehrere Bibliotheken und Profile
+
+EIN VOLLSTÄNDIGER PLAYER
+• Bearbeitbare Warteschlange, synchronisierte Songtexte, Titeldetails
+• Schlaftimer
+• Wiedergabe auf Geräten in deinem Netzwerk: AirPlay, UPnP/DLNA, Sonos
+• Scrobbling zu Last.fm und ListenBrainz, verknüpft per QR-Code mit deinem Telefon
+
+EINFACH VERBINDEN
+• Dein Server wird im Netzwerk automatisch gefunden
+• Oder verbinde dich über seine Adresse oder einen Kopplungscode
+
+DEINE PRIVATSPHÄRE ZÄHLT
+Die App spricht nur mit deinem Server. Kein Konto bei uns, keine Werbung, keine Statistiken, kein Tracking.
+
+NOCH KEIN SERVER?
+Wähle „Demo ausprobieren“, um die App mit einer Beispielbibliothek kennenzulernen. RustMusic Server (Windows, macOS, Linux, Docker, NAS) gibt es auf rustmusic.dev.
+
+RustMusic benötigt RustMusic Server, um deine eigene Musik abzuspielen.

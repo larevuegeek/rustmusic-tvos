@@ -1,0 +1,41 @@
+RustMusic on Apple TV: all the music of your RustMusic Server on the big screen and the living room hi-fi. RustMusic Server is the free and open music server you install on your NAS or computer; your music stays at home, and the app plays it straight from your server, in its original quality.
+
+YOUR MUSIC, THE WAY IT WAS RECORDED
+• FLAC, ALAC and WAV played as is, up to 24-bit Hi-Res
+• DSD and SACD converted on the fly by your server
+• Format, bit depth and sample rate shown for every track
+• Volume normalization (ReplayGain)
+
+DESIGNED FOR THE TV
+• Everything works with the Siri Remote, play and pause included
+• A full-screen player, with large artwork and synced lyrics
+• Press and hold a track, a mix or a shortcut to see its actions
+
+A HOME SCREEN THAT KNOWS YOU
+• Pick up right where you left off
+• Your shortcuts: liked tracks, pinned artists and playlists
+• Mixes refreshed every day: genres of the day, forgotten tracks, Hi-Res, random
+• Build your own mixes from your favorite ingredients
+
+YOUR WHOLE LIBRARY
+• Albums, artists, tracks, playlists, genres and folders
+• Instant search, with your search history
+• Multiple libraries and multiple profiles
+
+A COMPLETE PLAYER
+• Editable queue, synced lyrics, track details
+• Sleep timer
+• Play on the devices of your network: AirPlay, UPnP/DLNA, Sonos
+• Scrobbling to Last.fm and ListenBrainz, linked by scanning a QR code with your phone
+
+EASY TO CONNECT
+• Your server is found automatically on your network
+• Or connect with its address or a pairing code
+
+RESPECTS YOUR PRIVACY
+The app only talks to your server. No account with us, no ads, no analytics, no tracking.
+
+NO SERVER YET?
+Choose "Try the demo" to explore the app with a sample library. To install RustMusic Server (Windows, macOS, Linux, Docker, NAS), visit rustmusic.dev.
+
+RustMusic requires RustMusic Server to play your own music.

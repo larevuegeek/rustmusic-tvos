@@ -16,7 +16,7 @@ struct LocalizationTests {
         #expect(String(localized: "\(0) titres", bundle: fr) == "0 titre")
         #expect(String(localized: "\(1) titres", bundle: fr) == "1 titre")
         #expect(String(localized: "\(2) titres", bundle: fr) == "2 titres")
-        #expect(String(localized: "\(1) appareils", bundle: fr) == "1 appareil")
+        #expect(String(localized: "\(1) raccourcis masqués", bundle: fr) == "1 raccourci masqué")
     }
 
     @Test func `un pluriel avec un second argument garde les deux`() throws {
