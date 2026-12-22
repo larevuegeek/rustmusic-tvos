@@ -41,11 +41,13 @@ nonisolated final class ApiClient: Sendable {
         config.timeoutIntervalForRequest = 30
         config.requestCachePolicy = .reloadIgnoringLocalCacheData
         config.urlCache = nil
+        config.ignoreCookies()
         config.addDemoServer()
         session = URLSession(configuration: config)
         let bareConfig = URLSessionConfiguration.ephemeral
         bareConfig.timeoutIntervalForRequest = 8
         bareConfig.timeoutIntervalForResource = 20
+        bareConfig.ignoreCookies()
         bareConfig.addDemoServer()
         bare = URLSession(configuration: bareConfig)
         cache = DiskCache(dir: cacheDir.appendingPathComponent("api", isDirectory: true), limit: 50 << 20, trimEvery: 5 << 20)
@@ -58,6 +60,7 @@ nonisolated final class ApiClient: Sendable {
         guard let base = serverURL() else { return false }
         var request = URLRequest(url: base.appending(path: "api/server"))
         request.timeoutInterval = 8
+        Self.identify(&request)
         guard let (_, response) = try? await bare.data(for: request) else { return false }
         return (response as? HTTPURLResponse).map { (200..<300).contains($0.statusCode) } ?? false
     }
@@ -270,7 +273,9 @@ nonisolated final class ApiClient: Sendable {
         for candidate in Self.normalizeCandidates(raw) {
             guard let url = URL(string: candidate) else { continue }
             do {
-                let (data, response) = try await bare.data(from: url.appending(path: "api/server"))
+                var request = URLRequest(url: url.appending(path: "api/server"))
+                Self.identify(&request)
+                let (data, response) = try await bare.data(for: request)
                 let status = (response as? HTTPURLResponse)?.statusCode ?? 0
                 guard (200..<300).contains(status) else { throw ApiError.invalid(String(localized: "Réponse HTTP \(status)", comment: "Le code de statut HTTP")) }
                 guard let info = (try? AppJSON.decode(Envelope<ServerInfo>.self, from: data))?.data else {
@@ -365,6 +370,17 @@ actor TokenRefresher {
         inFlight = nil
         if result == .renewed { issued.withLock { $0 = Date() } }
         return result
+    }
+}
+
+nonisolated extension URLSessionConfiguration {
+    /// Ni garder ni envoyer de cookie : l'app s'authentifie par jeton. Le serveur pose un cookie
+    /// CSRF ; renvoyé sans l'en-tête qu'un navigateur y joint, il fait refuser (403) la connexion
+    /// et le renouvellement de session, et l'app se croyait déconnectée dès la première lecture.
+    func ignoreCookies() {
+        httpCookieStorage = nil
+        httpCookieAcceptPolicy = .never
+        httpShouldSetCookies = false
     }
 }
 
