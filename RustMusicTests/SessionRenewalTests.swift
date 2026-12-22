@@ -40,6 +40,26 @@ struct SessionRenewalTests {
         #expect(server.requests.allSatisfy { $0.cookie == nil })
         #expect(server.requests.allSatisfy { $0.isApp })
     }
+
+    /// Le serveur invalide l'ancien jeton dès le renouvellement : une app arrêtée juste après doit
+    /// retrouver le nouveau. Sans `await` : le fil principal n'a pas encore repris la main.
+    @Test func `des jetons renouvelés survivent à un arrêt immédiat`() throws {
+        let key = "session.tokens"
+        let kept = Keychain.read(key)
+        defer { if let kept { Keychain.write(key, kept) } else { Keychain.delete(key) } }
+        let suite = "rm-tokens-\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        defaults.set(true, forKey: SessionStore.installedKey)
+
+        let store = SessionStore(defaults: defaults)
+        store.update { $0.accessToken = "a0"; $0.refreshToken = "r0" }
+        store.updateFromAnyThread { $0.accessToken = "a1"; $0.refreshToken = "r1" }
+
+        let relaunched = SessionStore(defaults: defaults)
+        #expect(relaunched.current.accessToken == "a1")
+        #expect(relaunched.current.refreshToken == "r1")
+    }
 }
 
 /// Un petit serveur HTTP local qui applique les règles de RustMusic Server : cookie `csrf_token`

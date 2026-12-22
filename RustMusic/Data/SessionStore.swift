@@ -159,7 +159,7 @@ final class SessionStore {
     private static let prefsKey = "rustmusic.session"
     /// Marque une installation déjà lancée (lue aussi par les tests).
     nonisolated static let installedKey = "rustmusic.installed"
-    private static let tokensKey = "session.tokens"
+    private nonisolated static let tokensKey = "session.tokens"
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
@@ -194,7 +194,17 @@ final class SessionStore {
     /// `transform` (par exemple : la modification a-t-elle eu lieu ?).
     @discardableResult
     nonisolated func updateFromAnyThread<R: Sendable>(_ transform: @Sendable (inout Session) -> R) -> R {
-        let result = snapshot.withLock { transform(&$0) }
+        let result = snapshot.withLock { s -> R in
+            let before = Tokens(s)
+            let r = transform(&s)
+            // Jetons renouvelés : dans le trousseau sans attendre le fil principal. Le serveur a
+            // déjà invalidé l'ancien refresh token ; une app arrêtée avant `publish` (plantage,
+            // manque de mémoire) relancerait avec lui et perdrait la session. Sous le verrou, pour
+            // qu'une déconnexion simultanée ne soit pas écrasée par une écriture en retard.
+            let after = Tokens(s)
+            if after != before { Self.persist(after) }
+            return r
+        }
         Task { @MainActor in self.publish() }
         return result
     }
@@ -211,18 +221,17 @@ final class SessionStore {
             defaults.set(data, forKey: Self.prefsKey)
             savedPrefs = prefs
         }
-        let tokens = Tokens(access: next.accessToken, refresh: next.refreshToken)
-        if tokens != savedTokens {
-            let saved = if tokens == Tokens() {
-                Keychain.delete(Self.tokensKey)
-            } else if let data = try? JSONEncoder().encode(tokens) {
-                Keychain.write(Self.tokensKey, data)
-            } else {
-                false
-            }
-            // Un échec (trousseau verrouillé) sera retenté au prochain changement
-            if saved { savedTokens = tokens }
-        }
+        let tokens = Tokens(next)
+        // Un échec (trousseau verrouillé) sera retenté au prochain changement
+        if tokens != savedTokens, Self.persist(tokens) { savedTokens = tokens }
+    }
+
+    /// Écrit les jetons dans le trousseau (ou l'en retire s'il n'y en a plus) ; `false` en cas d'échec.
+    @discardableResult
+    private nonisolated static func persist(_ tokens: Tokens) -> Bool {
+        if tokens == Tokens() { return Keychain.delete(tokensKey) }
+        guard let data = try? JSONEncoder().encode(tokens) else { return false }
+        return Keychain.write(tokensKey, data)
     }
 
     func signOut() {
@@ -233,7 +242,13 @@ final class SessionStore {
         }
     }
 
-    private struct Tokens: Codable, Equatable { var access: String?; var refresh: String? }
+    private nonisolated struct Tokens: Codable, Equatable, Sendable {
+        var access: String?
+        var refresh: String?
+
+        init(access: String? = nil, refresh: String? = nil) { self.access = access; self.refresh = refresh }
+        init(_ s: Session) { self.init(access: s.accessToken, refresh: s.refreshToken) }
+    }
 }
 
 /// Ce que désigne la session : le profil et la bibliothèque ouverts.
