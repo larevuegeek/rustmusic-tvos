@@ -105,7 +105,7 @@ let privacyPolicyURL: URL = {
     return URL(string: "https://rustmusic.dev/\(path)")!
 }()
 
-/// « RustMusic pour Apple TV 0.1.0 ».
+/// « RustMusic pour Apple TV 1.2 ».
 let versionLine = String(localized: "RustMusic pour Apple TV \(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "?")")
 
 struct SettingsScreen: View {

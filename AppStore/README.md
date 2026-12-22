@@ -21,12 +21,12 @@ Langues : `fr-FR`, `en-US`, `es-ES`, `de-DE`, `it`.
 ## 1. Ajouter la plateforme tvOS
 
 App Store Connect › Apps › RustMusic › dans la colonne de gauche, « + » à côté de la plateforme
-› **tvOS**. Version : `0.1.0` (celle de `MARKETING_VERSION` dans le projet Apple TV).
+› **tvOS**. Version : `1.2` (celle de `MARKETING_VERSION` dans le projet Apple TV).
 
 Rien à refaire dans « Informations sur l'app » : nom, sous-titre, catégorie, classification par âge,
 confidentialité (« aucune donnée collectée ») et prix (gratuit) sont communs à toutes les plateformes.
 
-## 2. Version tvOS 0.1.0
+## 2. Version tvOS 1.2
 
 Pour chaque langue, copier les fichiers de `metadata/<langue>/` :
 
