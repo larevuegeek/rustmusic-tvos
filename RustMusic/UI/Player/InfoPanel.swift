@@ -118,7 +118,8 @@ struct InfoPanel: View {
             InfoRow(String(localized: "Note", comment: "Fiche du morceau : note sur 5"), track.rating.flatMap { $0 > 0 ? "★ \(decimal($0)) / 5" : nil }),
             InfoRow(
                 String(localized: "Favori", comment: "Fiche du morceau : le morceau est aimé"),
-                track.favorite ? String(localized: "Oui", comment: "Fiche du morceau : valeur de « Favori »") : nil
+                // Pas `track.favorite` : la file garde celui du moment où elle a été lancée
+                repository.isLiked(track) ? String(localized: "Oui", comment: "Fiche du morceau : valeur de « Favori »") : nil
             ),
         ]
     }

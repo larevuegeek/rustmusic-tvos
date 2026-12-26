@@ -40,6 +40,8 @@ final class Player {
     private(set) var current: Track?
     private(set) var isPlaying = false
     private(set) var isBuffering = false
+    /// La lecture est lancée, chargement compris : le bouton propose « Pause ».
+    var isStarted: Bool { isPlaying || isBuffering }
     /// Durée du morceau en cours, en secondes.
     private(set) var duration: Double = 0
     private(set) var queue: [Track] = []
@@ -210,7 +212,8 @@ final class Player {
     /// Tout arrêter (déconnexion, changement de profil) : la file est vidée.
     func stop() {
         timer.cancel()
-        resume.cancel()
+        // Avant de vider la file : la position quittée se retrouve au retour sur ce profil
+        resume.close()
         // Les commandes encore en attente ne s'appliquent plus
         commandGeneration += 1
         // Déconnexion, changement de profil : l'appareil du réseau s'arrête aussi

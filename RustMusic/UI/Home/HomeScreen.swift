@@ -137,7 +137,7 @@ struct HomeScreen: View {
         // Déjà chargée dans le lecteur (en pause) : reprendre là où elle en est, lecteur ouvert
         // (comme une écoute lancée)
         if player.currentPath == last.path {
-            if !player.isPlaying { player.togglePlay() }
+            if !player.isStarted { player.togglePlay() }
             nav.playerOpen = true
             return
         }

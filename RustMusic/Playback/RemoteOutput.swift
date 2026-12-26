@@ -90,6 +90,9 @@ final class RemoteOutput: PlaybackOutput {
     func leave() {
         poll?.cancel()
         poll = nil
+        // Un réglage du volume encore en attente ne part plus vers un appareil rendu
+        volumeJob?.cancel()
+        volumeJob = nil
         device = nil
         volume = nil
         queuePaths = []
@@ -260,7 +263,9 @@ final class RemoteOutput: PlaybackOutput {
     // MARK: État
 
     /// L'état de l'appareil, vu par l'interface (comme celui du lecteur de l'iPhone).
-    private func apply(_ st: NetworkPlayerStatus) {
+    func apply(_ st: NetworkPlayerStatus) {
+        // Une réponse arrivée après le retour à l'Apple TV n'a plus rien à dire
+        guard active else { return }
         guard st.device != nil else {
             // Quelqu'un d'autre a repris la main : retour à l'iPhone, en pause
             leave()

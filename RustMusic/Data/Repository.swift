@@ -73,11 +73,14 @@ final class Repository {
 
     // MARK: - Reprise et hors ligne
 
-    /// La file de lecture, gardée à chaque changement pour la reprendre sans réseau.
-    nonisolated func saveQueue(_ tracks: [Track]) { offline.saveQueue(tracks) }
+    /// Le profil actif : à lui, la file qui est dans le lecteur.
+    var profil: Int64? { store.current.profilId }
+
+    /// La file de lecture de `profil`, gardée à chaque changement pour la reprendre sans réseau.
+    nonisolated func saveQueue(_ tracks: [Track], profil: Int64?) { offline.saveQueue(tracks, profil: profil) }
 
     /// Le morceau en cours de cette file et sa position.
-    nonisolated func savePlaybackPoint(_ point: PlaybackPoint) { offline.savePlaybackPoint(point) }
+    nonisolated func savePlaybackPoint(_ point: PlaybackPoint, profil: Int64?) { offline.savePlaybackPoint(point, profil: profil) }
 
     /// La dernière écoute sur cet iPhone : la file, le morceau et sa position. Nil si rien n'est
     /// gardé, ou si le morceau n'est plus dans la file.

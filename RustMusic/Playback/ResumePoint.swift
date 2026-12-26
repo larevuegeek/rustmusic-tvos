@@ -13,6 +13,8 @@ final class ResumePoint {
     private var savedWindow: Range<Int> = 0 ..< 0
     private var pendingQueue: [Track]?
     private var task: Task<Void, Never>?
+    /// Les écritures, une à la fois : la dernière position demandée est bien celle qui reste.
+    private let writes = DispatchQueue(label: "rustmusic.resume-point", qos: .utility)
 
     init(local: LocalOutput, repository: Repository) {
         self.local = local
@@ -38,6 +40,8 @@ final class ResumePoint {
     /// qu'une fois).
     func save() {
         guard let point = snapshot() else { return }
+        // Relevé ici et non à l'écriture : le profil a pu changer entre-temps
+        let profil = repository.profil
         task?.cancel()
         task = Task { [weak self] in
             try? await Task.sleep(for: .milliseconds(500))
@@ -45,29 +49,33 @@ final class ResumePoint {
             let toSave = self.pendingQueue
             self.pendingQueue = nil
             let repository = self.repository
-            await Task.detached(priority: .utility) {
-                if let toSave { repository.saveQueue(toSave) }
-                repository.savePlaybackPoint(point)
-            }.value
+            self.writes.async {
+                if let toSave { repository.saveQueue(toSave, profil: profil) }
+                repository.savePlaybackPoint(point, profil: profil)
+            }
         }
     }
 
-    /// Tout arrêter (déconnexion, changement de profil) : une sauvegarde encore en attente
-    /// écrirait l'ancienne file dans les fichiers du profil suivant (ils sont choisis à l'écriture).
-    func cancel() {
-        task?.cancel()
-        task = nil
+    /// La file va être vidée (déconnexion, changement de profil) : la position quittée est gardée
+    /// pour le profil encore actif, et la file suivante repart de zéro.
+    func close() {
+        flush()
         pendingQueue = nil
         savedQueueVersion = -1
     }
 
-    /// L'app passe en arrière-plan (ou va être fermée) : dernière position gardée tout de suite.
+    /// L'app passe en arrière-plan (ou va être fermée) : dernière position gardée tout de suite,
+    /// après les écritures déjà en route.
     func flush() {
         task?.cancel()
         task = nil
         guard let point = snapshot() else { return }
-        if let pendingQueue { repository.saveQueue(pendingQueue) }
+        let toSave = pendingQueue
         pendingQueue = nil
-        repository.savePlaybackPoint(point)
+        let profil = repository.profil
+        writes.sync {
+            if let toSave { repository.saveQueue(toSave, profil: profil) }
+            repository.savePlaybackPoint(point, profil: profil)
+        }
     }
 }

@@ -190,7 +190,7 @@ private struct PlayDisc: View {
             }
         }
         .buttonStyle(PressStyle(scale: 0.92))
-        .accessibilityLabel(playLabel(playing))
+        .accessibilityLabel(playLabel(player.isStarted))
     }
 }
 

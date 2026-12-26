@@ -65,13 +65,13 @@ nonisolated final class OfflineSnapshots: Sendable {
         return try? AppJSON.decode(type, from: data)
     }
 
-    /// La file de lecture, gardée à chaque changement pour la reprendre sans réseau.
-    func saveQueue(_ tracks: [Track]) { save("queue", tracks.prefix(maxSavedQueue).map(\.forQueue)) }
+    /// La file de lecture de `profil`, gardée à chaque changement pour la reprendre sans réseau.
+    func saveQueue(_ tracks: [Track], profil: Int64?) { save("queue", tracks.prefix(maxSavedQueue).map(\.forQueue), profil: profil) }
 
     func queue() -> [Track] { load("queue", [Track].self) ?? [] }
 
     /// Le morceau en cours de cette file et sa position.
-    func savePlaybackPoint(_ point: PlaybackPoint) { save("point", point) }
+    func savePlaybackPoint(_ point: PlaybackPoint, profil: Int64?) { save("point", point, profil: profil) }
 
     /// La dernière écoute gardée, ou nil (rien de gardé, ou morceau sorti de la file).
     func localResume() -> LocalResume? {

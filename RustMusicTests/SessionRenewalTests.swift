@@ -64,7 +64,7 @@ struct SessionRenewalTests {
 
 /// Un petit serveur HTTP local qui applique les règles de RustMusic Server : cookie `csrf_token`
 /// posé sur un GET, puis exigé en en-tête sur un POST sans `Authorization: Bearer`.
-private nonisolated final class CsrfServer: Sendable {
+nonisolated final class CsrfServer: Sendable {
     struct Request: Sendable {
         var method: String
         var path: String
