@@ -10,6 +10,8 @@ nonisolated extension ApiClient {
     func claimPairing(_ body: PairingClaimRequest) async throws -> Envelope<LoginData> { try await post("api/auth/pairing/claim", body) }
     func logout(_ body: RefreshRequest) async throws -> Envelope<JSONValue> { try await post("api/auth/logout", body) }
     func me() async throws -> Envelope<MeResponse> { try await get("api/account/me") }
+    func updateProfil(_ id: Int64, _ body: ProfilRequest) async throws -> Envelope<JSONValue> { try await put("api/account/profils/\(id)", body) }
+    func deleteAvatar(_ id: Int64) async throws -> Envelope<JSONValue> { try await delete("api/account/profils/\(id)/avatar") }
 
     // MARK: Bibliothèque
 

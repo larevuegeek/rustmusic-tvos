@@ -20,7 +20,7 @@ struct ProfileAvatar: View {
                     Image(systemName: icon)
                         .resizable()
                         .scaledToFit()
-                        .foregroundStyle(.white)
+                        .foregroundStyle(color.faceInk)
                         .frame(width: geo.size.width * 0.5, height: geo.size.height * 0.5)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
@@ -29,7 +29,7 @@ struct ProfileAvatar: View {
             GeometryReader { geo in
                 Text(firstGrapheme(profil?.name)?.uppercased() ?? "?")
                     .font(.rm(.text, size: max(geo.size.width * 0.42, 1), weight: .bold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(color.faceInk)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
             .background(LinearGradient(colors: [color, color.opacity(0.55)], startPoint: .topLeading, endPoint: .bottomTrailing))
@@ -91,10 +91,11 @@ struct ProfileLabel: View {
     }
 }
 
-/// Contenu d'un avatar posé sur la couleur du profil : photo, icône choisie ou initiale, en blanc.
+/// Contenu d'un avatar posé sur la couleur du profil : photo, icône choisie ou initiale.
 struct ProfileFace: View {
     var profil: Profil
     var size: CGFloat
+    @Environment(\.palette) private var rm
 
     init(_ profil: Profil, size: CGFloat) {
         self.profil = profil
@@ -102,23 +103,24 @@ struct ProfileFace: View {
     }
 
     var body: some View {
+        let color = Color(hexString: profil.color) ?? rm.accent
         ProfileLook(profil: profil) { icon in
             Image(systemName: icon)
                 .resizable()
                 .scaledToFit()
-                .foregroundStyle(.white)
+                .foregroundStyle(color.faceInk)
                 .frame(width: size * 0.42, height: size * 0.42)
         } initial: {
             Text(firstGrapheme(profil.name)?.uppercased() ?? "?")
                 .font(.rm(.text, size: size * 0.46, weight: .extraBold))
                 .tracking(-0.04 * size * 0.46)
-                .foregroundStyle(.white)
+                .foregroundStyle(color.faceInk)
         }
     }
 }
 
-/// Ce que montre un profil, selon son avatar : l'icône choisie (`preset`), sa photo servie par le
-/// serveur, ou son initiale ; `initial` sert aussi de repli si la photo ne charge pas.
+/// Ce que montre un profil : sa photo servie par le serveur, l'icône choisie (`preset`), ou son
+/// initiale ; `initial` sert aussi de repli si la photo ne charge pas.
 private struct ProfileLook<Preset: View, Initial: View>: View {
     var profil: Profil?
     @ViewBuilder var preset: (String) -> Preset
@@ -126,20 +128,53 @@ private struct ProfileLook<Preset: View, Initial: View>: View {
     @Environment(SessionStore.self) private var store
 
     var body: some View {
-        let avatar = profil?.avatar
-        if let icon = profilePresetIcon(avatar) {
-            preset(icon)
-        } else if let profil, let avatar, avatar.hasPrefix("/"),
-                  let server = store.session.serverUrl,
-                  let url = URL(string: "\(server)/api/account/profils/\(profil.id)/avatar") {
+        if let url = profilePhotoURL(profil, server: store.session.serverUrl) {
             RemoteImage(url: url) { initial() }
+        } else if let icon = profileSymbol(profil) {
+            preset(icon)
         } else {
             initial()
         }
     }
 }
 
-/// Avatars proposés par le serveur (`preset:<icône>`, comme sur le bureau) : le symbole SF le plus
+/// L'adresse de la photo d'un profil ; nil s'il n'en a pas. Le nom du fichier est dans l'adresse :
+/// une nouvelle photo ne montre pas l'ancienne, gardée en cache.
+nonisolated func profilePhotoURL(_ profil: Profil?, server: String?) -> URL? {
+    guard let profil, let server, let photo = profil.photo else { return nil }
+    return URL(string: "\(server)/api/account/profils/\(profil.id)/avatar")?.appending(queryItems: [URLQueryItem(name: "v", value: photo)])
+}
+
+/// Le symbole SF d'un profil : l'avatar du bureau s'il est une icône, sinon l'icône choisie.
+nonisolated func profileSymbol(_ profil: Profil?) -> String? {
+    profilePresetIcon(profil?.avatar) ?? profileIcons.first { $0.id == profil?.icon }?.symbol
+}
+
+/// Les icônes de profil de RustMusic Server, par leur nom chez lui.
+nonisolated let profileIcons: [(id: String, symbol: String)] = [
+    ("casque", "headphones"),
+    ("vinyle", "opticaldisc.fill"),
+    ("note", "music.note"),
+    ("micro", "mic.fill"),
+    ("piano", "pianokeys"),
+    ("cassette", "recordingtape"),
+    ("enceinte", "hifispeaker.fill"),
+    ("onde", "waveform"),
+    ("radio", "radio.fill"),
+    ("etoile", "star.fill"),
+    ("lune", "moon.fill"),
+]
+
+extension Color {
+    /// L'icône ou l'initiale posée sur la couleur d'un profil : en blanc, ou en sombre sur une couleur
+    /// libre trop claire (toutes celles de l'app portent du blanc).
+    var faceInk: Color { luminance > 0.6 ? .nightInk : .white }
+}
+
+/// Longueur d'un nom de profil, celle que RustMusic Server accepte.
+nonisolated let profileNameLength = 2...64
+
+/// Avatars du bureau (`preset:<icône>`) : le symbole SF le plus
 /// proche. nil pour une photo, aucun avatar ou une icône inconnue.
 nonisolated func profilePresetIcon(_ avatar: String?) -> String? {
     guard let avatar, avatar.hasPrefix("preset:") else { return nil }

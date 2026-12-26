@@ -6,16 +6,19 @@ import SwiftUI
 // MARK: - Profil d'écoute
 
 /// Tous les profils du compte en rangée de disques, l'actif cerclé d'accent ; en choisir un
-/// autre y passe.
+/// autre y passe. Dessous, de quoi modifier l'actif.
 struct ProfilePane: View {
     var data: SettingsData
     @Environment(AppContainer.self) private var app
     @Environment(\.profil) private var profil
     @Environment(\.palette) private var rm
+    @Environment(SessionStore.self) private var store
     @State private var confirmLogout = false
+    @State private var editing: Profil?
 
     var body: some View {
         let profils = data.me.value?.profils ?? []
+        let active = profils.first { $0.id == store.session.profilId } ?? profil
         let shown = profils.isEmpty ? [profil].compactMap { $0 } : profils
         let account = data.me.value.map { String(localized: "Compte \($0.user.displayName ?? $0.user.username)", comment: "%@ : nom du compte RustMusic") }
         VStack(alignment: .leading, spacing: 60) {
@@ -31,7 +34,11 @@ struct ProfilePane: View {
                 .padding(.vertical, 40)
             }
             .scrollClipDisabled()
+            if let active {
+                SettingButton(String(localized: "Modifier le profil"), subtitle: String(localized: "Nom, icône et couleur"), icon: "pencil", action: { editing = active })
+            }
         }
+        .sheet(item: $editing) { ProfileEditSheet(profil: $0) }
         SettingsGroup(note: String(localized: "Cette Apple TV sera retirée des appareils connectés de votre compte.")) {
             SettingButton(
                 String(localized: "Se déconnecter"), icon: "rectangle.portrait.and.arrow.right", titleColor: rm.danger,
@@ -113,14 +120,7 @@ struct AppearancePane: View {
                 String(localized: "Couleur d'accent"),
                 note: accentPresets.first { $0.1.hexString == accent }?.0 ?? String(localized: "Personnalisée", comment: "Couleur d'accent choisie hors des couleurs proposées")
             ) {
-                HStack(spacing: 26) {
-                    ForEach(accentPresets.indices, id: \.self) { i in
-                        let (name, color) = accentPresets[i]
-                        AccentSwatch(color: color, selected: color.hexString == accent, name: name) {
-                            store.update { $0.accent = color.hexString }
-                        }
-                    }
-                }
+                ColorSwatches(selected: accent) { color in store.update { $0.accent = color } }
                 .padding(.horizontal, 30)
                 .padding(.vertical, 20)
             }
@@ -143,30 +143,6 @@ struct AppearancePane: View {
                 }
             }
         }
-    }
-}
-
-/// Une pastille de couleur d'accent ; la choisie cerclée de blanc.
-private struct AccentSwatch: View {
-    var color: Color
-    var selected: Bool
-    var name: String
-    var action: () -> Void
-
-    var body: some View {
-        Button(action: action) {
-            FocusAware { focused in
-                Circle()
-                    .fill(color)
-                    .padding(selected ? 9 : 0)
-                    .overlay { Circle().strokeBorder(selected ? .white : .clear, lineWidth: 4) }
-                    .frame(width: 70, height: 70)
-                    .focusLift(focused, scale: 1.25, shadow: color)
-            }
-        }
-        .buttonStyle(PressStyle(scale: 0.9))
-        .accessibilityLabel(name)
-        .accessibilityAddTraits(selected ? [.isSelected] : [])
     }
 }
 

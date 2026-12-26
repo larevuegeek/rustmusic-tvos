@@ -229,7 +229,7 @@ extension View {
     /// Les chargements des réglages, posés une fois sur l'écran.
     fileprivate func settingsLoads(_ data: SettingsData, repository: Repository, player: Player) -> some View {
         self
-            .load(data.me, library: false) { try await repository.me() }
+            .load(data.me, version: repository.profilVersion, library: false) { try await repository.me() }
             .load(data.libraries, library: false) { try await repository.libraries(force: true) }
             .load(data.stats) { try await repository.libraryStats() }
             .load(data.scrobble, library: false) { try await repository.scrobbleState() }

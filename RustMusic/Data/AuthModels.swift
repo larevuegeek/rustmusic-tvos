@@ -79,7 +79,10 @@ nonisolated struct UserData: Codable, Sendable, Hashable {
 nonisolated struct Profil: Codable, Sendable, Hashable, Identifiable {
     var id: Int64
     var name: String
+    /// L'image envoyée au serveur (son nom de fichier) ; elle passe devant `icon`. `preset:…` : un
+    /// avatar du bureau, qui est lui-même une icône.
     var avatar: String?
+    /// L'icône choisie (`casque`, `vinyle`…) ; sans elle, l'initiale du nom.
     var icon: String?
     var color: String = "#10b981"
     var role: String = ""
@@ -97,6 +100,17 @@ nonisolated struct Profil: Codable, Sendable, Hashable, Identifiable {
         color = c.v(.color, "#10b981"); role = c.v(.role, ""); isActive = c.v(.isActive, false)
     }
 }
+
+nonisolated extension Profil {
+    /// Une photo, ou un avatar du bureau : il passe devant `icon`.
+    var hasAvatar: Bool { avatar?.trimmingCharacters(in: .whitespaces).isEmpty == false }
+
+    /// Le nom du fichier de sa photo ; nil s'il n'en a pas.
+    var photo: String? { hasAvatar && avatar?.hasPrefix("preset:") == false ? avatar : nil }
+}
+
+/// Le nom, la couleur et l'icône d'un profil : le serveur remplace les trois.
+nonisolated struct ProfilRequest: Codable, Sendable, Equatable { var name: String; var color: String; var icon: String? }
 
 nonisolated struct MeResponse: Codable, Sendable {
     var user: UserData

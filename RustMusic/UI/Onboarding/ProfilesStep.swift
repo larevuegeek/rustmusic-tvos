@@ -1,5 +1,4 @@
 import SwiftUI
-import UIKit
 
 // MARK: - Choix du profil : chaque profil est un disque vinyle, étiquette à sa couleur
 
@@ -80,7 +79,7 @@ private struct VinylProfile: View {
                     ZStack {
                         VinylGrooves()
                         // Étiquette : tourne avec le disque
-                        ProfileDiscLabel(profil: profil, size: size * 0.40)
+                        ProfileLabel(profil, size: size * 0.40)
                             .rotationEffect(.degrees(spin))
                     }
                     .frame(width: size, height: size)
@@ -125,50 +124,4 @@ private struct AdminBadge: View {
 
 private func isAdmin(_ role: String) -> Bool {
     ["admin", "owner", "administrateur"].contains(role.lowercased())
-}
-
-// MARK: - Étiquette
-
-/// L'étiquette ronde d'un disque de profil : sa couleur en dégradé, et son visage dessus
-/// (icône choisie, photo servie par le serveur, ou initiale).
-private struct ProfileDiscLabel: View {
-    var profil: Profil
-    var size: CGFloat
-
-    @Environment(AppContainer.self) private var app
-    @Environment(\.palette) private var rm
-    @Environment(\.displayScale) private var displayScale
-    @State private var photo: UIImage?
-
-    var body: some View {
-        let color = Color(hexString: profil.color) ?? rm.accent
-        ZStack {
-            Circle().fill(LinearGradient(colors: [color, color.lerp(.black, 0.3)], startPoint: .topLeading, endPoint: .bottomTrailing))
-            if let icon = profilePresetIcon(profil.avatar) {
-                Image(systemName: icon).font(.system(size: size * 0.36, weight: .semibold)).foregroundStyle(.white)
-            } else if let photo {
-                Image(uiImage: photo).resizable().scaledToFill()
-            } else {
-                // Taille en points de télé : `Font.rm` l'agrandirait encore
-                Text(firstGrapheme(profil.name)?.uppercased() ?? "?")
-                    .font(.rm(.text, size: size * 0.46 / tvTextScale, weight: .extraBold))
-                    .tracking(-0.04 * size * 0.46)
-                    .foregroundStyle(.white)
-            }
-        }
-        .frame(width: size, height: size)
-        .clipShape(Circle())
-        .task(id: profil.avatar) { await loadPhoto() }
-    }
-
-    /// La photo du profil (elle n'est pas publique : le pipeline d'images l'envoie avec les
-    /// en-têtes de la session), décodée hors du fil principal à la taille de l'étiquette.
-    private func loadPhoto() async {
-        guard let avatar = profil.avatar, avatar.hasPrefix("/"), let base = app.client.serverURL() else { return }
-        let url = base.appending(path: "api/account/profils/\(profil.id)/avatar")
-        guard let image = try? await ImagePipeline.shared.image(url, pixels: ImagePipeline.bucket(size * displayScale), client: app.client),
-              !Task.isCancelled
-        else { return }
-        photo = image
-    }
 }

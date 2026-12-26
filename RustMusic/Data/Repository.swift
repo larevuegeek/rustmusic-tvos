@@ -40,6 +40,8 @@ final class Repository {
     private(set) var playlistsVersion = 0
     /// Change quand un épinglé change : l'accueil et la bibliothèque relisent les leurs.
     private(set) var pinsVersion = 0
+    /// Change quand un profil est modifié : la racine et les réglages relisent le leur.
+    private(set) var profilVersion = 0
 
     init(client: ApiClient, store: SessionStore, offlineDir: URL) {
         self.client = client
@@ -106,6 +108,14 @@ final class Repository {
     // MARK: - Compte, bibliothèques
 
     func me() async throws -> MeResponse { try await client.me().unwrap() }
+
+    /// Le nom, la couleur et l'icône d'un profil ; `removePhoto` retire aussi sa photo.
+    func updateProfil(_ id: Int64, name: String, color: String, icon: String?, removePhoto: Bool = false) async throws {
+        try await client.updateProfil(id, ProfilRequest(name: name, color: color, icon: icon)).requireValid()
+        // Même si la photo ne part pas ensuite, le reste a changé
+        defer { profilVersion += 1 }
+        if removePhoto { try await client.deleteAvatar(id).requireValid() }
+    }
 
     func libraries(force: Bool = false) async throws -> [Library] {
         let client = client

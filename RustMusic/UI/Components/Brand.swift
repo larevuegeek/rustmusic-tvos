@@ -1,6 +1,6 @@
 import SwiftUI
 
-// La marque RustMusic : l'icône (carré noir et casque vert) et le logotype « RustMusic ».
+// La marque RustMusic : l'icône (carré noir et casque à l'accent choisi) et le logotype « RustMusic ».
 
 /// Le casque du logo officiel RustMusic (Phosphor headphones-fill), tracé dans une boîte de
 /// 256 × 256 puis mis à l'échelle du cadre (toujours carré, centré).
@@ -44,12 +44,15 @@ struct HeadphonesShape: Shape {
         return path
     }
 
-    /// Le dégradé vert officiel de la 0.5 (#4ADE80 en haut du casque, #16A34A en bas).
-    static let gradient = LinearGradient(
-        colors: [Color(hex: 0x4ADE80), Color(hex: 0x16A34A)],
-        startPoint: UnitPoint(x: 0.5, y: 24 / 256),
-        endPoint: UnitPoint(x: 0.5, y: 208 / 256)
-    )
+    /// Le dégradé du casque, de haut en bas : le vert officiel de la 0.5 (#4ADE80 → #16A34A), ou le
+    /// même dans une autre couleur, un peu plus claire en haut et plus sombre en bas.
+    static func gradient(_ brand: Color) -> LinearGradient {
+        LinearGradient(
+            colors: brand == .emerald ? [Color(hex: 0x4ADE80), Color(hex: 0x16A34A)] : [brand.lerp(.white, 0.28), brand.lerp(.black, 0.16)],
+            startPoint: UnitPoint(x: 0.5, y: 24 / 256),
+            endPoint: UnitPoint(x: 0.5, y: 208 / 256)
+        )
+    }
 }
 
 private extension Path {
@@ -85,22 +88,25 @@ private let glassRim = Gradient(stops: [
 ])
 
 /// L'icône de RustMusic : le carré arrondi et le casque de la 0.5, sur un noir uni,
-/// arête en verre liquide qui s'allume dans les coins, casque au dégradé vert officiel.
+/// arête en verre liquide qui s'allume dans les coins, casque au dégradé de l'accent choisi (le vert officiel
+/// sinon).
 ///
 /// - `size` : côté de l'icône, en points.
-/// - `glow` : halo vert autour de l'icône.
+/// - `glow` : halo d'accent autour de l'icône.
 /// - `rim` : le liseré « verre » de l'arête (le splash s'en passe).
 struct RustMusicIcon: View {
     var size: CGFloat
     var glow: Bool = false
     var rim: Bool = true
 
+    @Environment(\.palette) private var rm
+
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: size * 112 / 512, style: .continuous)
         ZStack {
             shape.fill(Color.black)
             HeadphonesShape()
-                .fill(HeadphonesShape.gradient)
+                .fill(HeadphonesShape.gradient(rm.brand))
                 .padding(size * 0.15)
             // Un fil très fin, presque invisible, qui s'allume en haut un peu vers la gauche
             // (reflet principal) et en bas en face (rappel), comme une arête de verre.
@@ -109,7 +115,7 @@ struct RustMusicIcon: View {
             }
         }
         .frame(width: size, height: size)
-        .shadow(color: glow ? Color.emerald.opacity(0.55) : .clear, radius: glow ? size * 0.18 : 0)
+        .shadow(color: glow ? rm.brand.opacity(0.55) : .clear, radius: glow ? size * 0.18 : 0)
         .accessibilityHidden(true)
     }
 }

@@ -44,6 +44,8 @@ struct AppRoot: View {
             await loadProfil()
             await app.repository.refreshLikes()
         }
+        // Modifié dans les réglages : son nouveau nom, son icône ou sa couleur partout
+        .onChange(of: app.repository.profilVersion) { Task { await loadProfil() } }
         // Profil manqué au démarrage (serveur injoignable, rien en cache) : le reprendre au retour
         .onChange(of: reach.reconnections) {
             guard ready else { return }

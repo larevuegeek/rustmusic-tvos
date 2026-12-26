@@ -156,6 +156,8 @@ private nonisolated struct DemoState {
     var playlists: [DemoPlaylist] = []
     var pinnedArtists: [String] = []
     var nextId: Int64 = 100
+    /// Le profil, une fois modifié (nil : celui d'origine).
+    var profil: ProfilRequest?
     /// Les derniers morceaux composés (une lecture en demande plusieurs plages).
     var songs: [(id: String, song: DemoSong)] = []
 
@@ -205,8 +207,14 @@ private nonisolated struct DemoState {
             let name = String(localized: "Invité", comment: "Mode démo : le nom du compte et du profil de démonstration")
             return .ok([
                 "user": ["id": "demo", "username": "demo", "display_name": name],
-                "profils": [["id": DemoServer.profilId, "name": name, "color": "#22c55e", "is_active": true] as JSON],
+                "profils": [compact([
+                    "id": DemoServer.profilId, "name": profil?.name ?? name, "color": profil?.color ?? "#22c55e",
+                    "icon": profil?.icon, "is_active": true,
+                ])],
             ])
+        case p == ["account", "profils", String(DemoServer.profilId)] && r.method == "PUT":
+            profil = try JSONDecoder().decode(ProfilRequest.self, from: r.body ?? Data())
+            return .done
 
         // Bibliothèque
         case p == ["libraries"]:

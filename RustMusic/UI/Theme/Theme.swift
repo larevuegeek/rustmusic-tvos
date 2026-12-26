@@ -38,8 +38,10 @@ extension Color {
 
     /// « #RRGGBB ».
     var hexString: String {
+        // Une couleur hors du sRGB (nuancier d'iOS) dépasse 0…1 : ramenée dans les bornes
+        func byte(_ v: Double) -> Int { Int((min(1, max(0, v)) * 255).rounded()) }
         let c = rgba
-        return String(format: "#%02X%02X%02X", Int((c.r * 255).rounded()), Int((c.g * 255).rounded()), Int((c.b * 255).rounded()))
+        return String(format: "#%02X%02X%02X", byte(c.r), byte(c.g), byte(c.b))
     }
 
     /// Mélange linéaire avec `other` (0 : cette couleur, 1 : l'autre).
@@ -54,20 +56,43 @@ extension Color {
         let c = rgba
         return 0.2126 * lin(c.r) + 0.7152 * lin(c.g) + 0.0722 * lin(c.b)
     }
+
+    /// Le contraste avec une autre couleur, de 1 (les mêmes) à 21 (noir sur blanc).
+    func contrast(with other: Color) -> Double {
+        let a = luminance + 0.05, b = other.luminance + 0.05
+        return max(a, b) / min(a, b)
+    }
+
+    /// Cette couleur, éclaircie (ou assombrie, sur un fond clair) juste assez pour se voir sur
+    /// `background` : l'accent se choisit librement, jusqu'au noir. Celles qui se voient déjà ne
+    /// changent pas.
+    func legible(on background: Color, min: Double) -> Color {
+        if contrast(with: background) >= min { return self }
+        let toward: Color = background.luminance < 0.5 ? .white : .black
+        return (1...20).lazy.map { lerp(toward, Double($0) / 20) }.first { $0.contrast(with: background) >= min } ?? toward
+    }
+
+    /// Un accent choisi, tel qu'il se montre sur les fonds sombres (thème sombre, logo, widget).
+    var accentOnDark: Color { legible(on: .nightInk, min: 2.6) }
 }
 
-/// Les couleurs d'accent proposées, comme dans RustMusic 0.5.
+/// Les couleurs d'accent proposées : celles de RustMusic 0.5, et quelques-unes de plus.
 let accentPresets: [(String, Color)] = [
     (String(localized: "Vert", comment: "Couleur d'accent : vert"), Color(hex: 0x22C55E)),
     (String(localized: "Sarcelle", comment: "Couleur d'accent : bleu-vert sarcelle"), Color(hex: 0x14B8A6)),
     (String(localized: "Cyan", comment: "Couleur d'accent : cyan"), Color(hex: 0x06B6D4)),
+    (String(localized: "Bleu ciel", comment: "Couleur d'accent : bleu ciel"), Color(hex: 0x0EA5E9)),
     (String(localized: "Bleu", comment: "Couleur d'accent : bleu"), Color(hex: 0x3B82F6)),
     (String(localized: "Indigo", comment: "Couleur d'accent : indigo"), Color(hex: 0x6366F1)),
     (String(localized: "Violet", comment: "Couleur d'accent : violet"), Color(hex: 0xA855F7)),
+    (String(localized: "Fuchsia", comment: "Couleur d'accent : fuchsia"), Color(hex: 0xD946EF)),
     (String(localized: "Rose", comment: "Couleur d'accent : rose (la couleur)"), Color(hex: 0xEC4899)),
+    (String(localized: "Framboise", comment: "Couleur d'accent : rose framboise"), Color(hex: 0xF43F5E)),
     (String(localized: "Rouge", comment: "Couleur d'accent : rouge"), Color(hex: 0xEF4444)),
     (String(localized: "Orange", comment: "Couleur d'accent : orange (la couleur)"), Color(hex: 0xF97316)),
     (String(localized: "Ambre", comment: "Couleur d'accent : ambre (jaune orangé)"), Color(hex: 0xF59E0B)),
+    (String(localized: "Jaune", comment: "Couleur d'accent : jaune"), Color(hex: 0xEAB308)),
+    (String(localized: "Citron vert", comment: "Couleur d'accent : vert citron"), Color(hex: 0x84CC16)),
 ]
 
 // MARK: - Palette
@@ -82,6 +107,8 @@ struct Palette: Equatable {
     var accentBorder: Color
     /// Texte posé sur `accent`.
     var onAccent: Color
+    /// L'accent du logo, dont le fond est noir dans les deux thèmes.
+    var brand: Color
     var background: Color
     /// Cartes, champs.
     var surface: Color
@@ -112,14 +139,16 @@ struct Palette: Equatable {
         accent.luminance > 0.33 ? Color(hex: 0x04140A) : .white
     }
 
-    static func dark(accent: Color) -> Palette {
+    static func dark(accent chosen: Color) -> Palette {
         let bg = Color.nightInk
+        let accent = chosen.accentOnDark
         return Palette(
             accent: accent,
-            accentText: accent.lerp(.white, 0.3),
+            accentText: accent.lerp(.white, 0.3).legible(on: bg, min: 4.5),
             accentSoft: bg.lerp(accent, 0.18),
             accentBorder: bg.lerp(accent, 0.34),
             onAccent: onAccent(for: accent),
+            brand: accent,
             background: bg,
             surface: Color(hex: 0x131715),
             surfaceHigh: Color(hex: 0x1B211E),
@@ -144,13 +173,14 @@ struct Palette: Equatable {
 
     static func light(accent base: Color) -> Palette {
         let bg = Color(hex: 0xF6F4EF)
-        let accent = base.lerp(.black, 0.12)
+        let accent = base.lerp(.black, 0.12).legible(on: bg, min: 1.5)
         return Palette(
             accent: accent,
-            accentText: base.lerp(.black, 0.45),
+            accentText: base.lerp(.black, 0.45).legible(on: bg, min: 4),
             accentSoft: Color.white.lerp(base, 0.14),
             accentBorder: Color.white.lerp(base, 0.32),
             onAccent: onAccent(for: accent),
+            brand: base.accentOnDark,
             background: bg,
             surface: .white,
             surfaceHigh: Color(hex: 0xEFECE5),

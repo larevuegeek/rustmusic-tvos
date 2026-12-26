@@ -50,10 +50,53 @@ final class SettingsUITests: RemoteTestCase {
         press(.right, 3)
         press(.select)
         sleep(1)
-        snap("91-accent-bleu")
+        snap("91-accent")
         // Retour au vert
         press(.left, 3)
         press(.select)
+    }
+
+    /// La couleur libre se choisit dans la planche des nuances, puis reste cochée.
+    func testFreeColor() {
+        launchDemo()
+        openTab("Réglages")
+        press(.down)
+        press(.right)
+        let free = app.buttons["couleur-libre"]
+        moveFocus(to: free)
+        press(.select)
+        sleep(1)
+        snap("96-planche-couleurs")
+        press(.down, 4)
+        press(.right, 2)
+        press(.select)
+        sleep(1)
+        snap("97-couleur-libre")
+        XCTAssert(free.isSelected, "La couleur libre est cochée")
+        // Retour au vert
+        moveFocus(to: button("Vert"))
+        press(.select)
+    }
+
+    /// Une icône et une couleur choisies pour le profil se voient dès l'enregistrement.
+    func testEditProfile() {
+        launchDemo()
+        openTab("Réglages")
+        press(.right)
+        moveFocus(to: app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Modifier le profil'")).firstMatch)
+        press(.select)
+        sleep(1)
+        snap("98-modifier-profil")
+        moveFocus(to: button("Icône 2"))
+        press(.select)
+        moveFocus(to: button("Framboise"))
+        press(.select)
+        snap("99-profil-choisi")
+        moveFocus(to: button("Enregistrer"))
+        press(.select)
+        sleep(2)
+        snap("99b-profil-modifie")
+        XCTAssertFalse(button("Enregistrer").exists, "La fiche se ferme une fois le profil enregistré")
     }
 
     /// Épingler un artiste l'ajoute aux raccourcis de l'accueil ; l'appui long sur le raccourci
