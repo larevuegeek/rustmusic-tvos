@@ -1,0 +1,9 @@
+Neu
+• Profil: Ändere Name, Symbol und Farbe. Dein Profilfoto wird jetzt in der App angezeigt.
+• Fünf weitere Farben und eine eigene Farbe, bis hin zum Logo.
+• Die App ist auf Russisch verfügbar.
+
+Behoben
+• Die Wiedergabetaste zeigt beim Laden eines Titels den richtigen Zustand.
+• Die Wiedergabe wird an der richtigen Stelle und im richtigen Profil fortgesetzt.
+• Lautsprecher im Netzwerk: Die App springt nicht mehr zum Stand eines Lautsprechers zurück, den du verlassen hast.

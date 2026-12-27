@@ -64,4 +64,18 @@ struct LeavingPlaybackTests {
         #expect(server.requests.isEmpty)
         #expect(remote.volume == nil)
     }
+
+    @Test func `le bouton propose « Pause » dès le chargement`() throws {
+        let (player, _, _, _) = try makePlayer()
+        func state(playing: Bool, buffering: Bool) -> FeedState {
+            FeedState(current: F.track("a"), isPlaying: playing, isBuffering: buffering, duration: 10, queue: [F.track("a")], queueVersion: Versions.next(),
+                      index: 0, shuffle: false, repeatMode: .off, hasNext: false, upNext: [], played: [], orderVersion: Versions.next())
+        }
+        player.publish(state(playing: false, buffering: true))
+        #expect(player.isStarted)
+        player.publish(state(playing: true, buffering: false))
+        #expect(player.isStarted)
+        player.publish(state(playing: false, buffering: false))
+        #expect(!player.isStarted)
+    }
 }

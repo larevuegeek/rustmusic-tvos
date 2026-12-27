@@ -1,0 +1,9 @@
+Novità
+• Profilo: cambia nome, icona e colore. La foto del profilo ora appare nell'app.
+• Cinque colori in più e un colore personalizzato, fin nel logo.
+• L'app è disponibile in russo.
+
+Correzioni
+• Il pulsante di riproduzione mostra lo stato corretto durante il caricamento di un brano.
+• La riproduzione riprende dal punto giusto, nel profilo giusto.
+• Altoparlanti di rete: l'app non torna più allo stato di un altoparlante dopo che lo hai lasciato.

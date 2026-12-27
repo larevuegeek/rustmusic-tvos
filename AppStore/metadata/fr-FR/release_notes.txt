@@ -1,0 +1,9 @@
+Nouveautés
+• Profil : modifiez votre nom, votre icône et votre couleur. La photo de votre profil s'affiche dans l'app.
+• Cinq couleurs de plus et une couleur libre, reprises jusque dans le logo.
+• L'app est disponible en russe.
+
+Corrections
+• Le bouton de lecture affiche le bon état pendant le chargement d'un titre.
+• La reprise repart au bon endroit, dans le bon profil.
+• Enceintes du réseau : l'app ne revient plus à l'état d'une enceinte que vous avez quittée.

@@ -1,0 +1,9 @@
+New
+• Profile: change your name, icon and color. Your profile photo now shows in the app.
+• Five more colors plus a custom color, carried all the way to the logo.
+• The app is available in Russian.
+
+Fixes
+• The play button shows the right state while a track is loading.
+• Playback resumes at the right place, in the right profile.
+• Network speakers: the app no longer jumps back to a speaker's state after you leave it.

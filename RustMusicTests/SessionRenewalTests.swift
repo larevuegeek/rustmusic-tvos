@@ -69,25 +69,30 @@ nonisolated final class CsrfServer: Sendable {
         var method: String
         var path: String
         var headers: [String: String]
+        var body = ""
+        var line: String { "\(method) \(path)" }
         var cookie: String? { headers["cookie"] }
         var isApp: Bool { headers["x-rustmusic-client"] == "mobile" }
     }
 
     private let listener: NWListener
     private let queue = DispatchQueue(label: "rustmusic.tests.csrf-server")
+    /// Les réponses propres à un test (code HTTP, corps) ; nil : celle du serveur par défaut.
+    private let reply: @Sendable (Request) -> (status: Int, body: String)?
     private let received = OSAllocatedUnfairLock<[Request]>(initialState: [])
 
     var url: String { "http://127.0.0.1:\(listener.port?.rawValue ?? 0)" }
     var requests: [Request] { received.withLock { $0 } }
 
-    private init() throws {
+    private init(_ reply: @escaping @Sendable (Request) -> (status: Int, body: String)?) throws {
+        self.reply = reply
         let parameters = NWParameters.tcp
         parameters.requiredLocalEndpoint = .hostPort(host: "127.0.0.1", port: .any)
         listener = try NWListener(using: parameters)
     }
 
-    static func start() async throws -> CsrfServer {
-        let server = try CsrfServer()
+    static func start(_ reply: @escaping @Sendable (Request) -> (status: Int, body: String)? = { _ in nil }) async throws -> CsrfServer {
+        let server = try CsrfServer(reply)
         server.listener.newConnectionHandler = { [weak server] connection in
             guard let server else { return connection.cancel() }
             connection.start(queue: server.queue)
@@ -111,7 +116,7 @@ nonisolated final class CsrfServer: Sendable {
             let bytes = soFar + (data ?? Data())
             if let request = Self.parse(bytes) {
                 received.withLock { $0.append(request) }
-                connection.send(content: Self.respond(to: request), completion: .contentProcessed { _ in connection.cancel() })
+                connection.send(content: reply(request).map { Self.response($0.status, $0.body) } ?? Self.respond(to: request), completion: .contentProcessed { _ in connection.cancel() })
             } else if ended || error != nil {
                 connection.cancel()
             } else {
@@ -131,8 +136,9 @@ nonisolated final class CsrfServer: Sendable {
             guard let colon = line.firstIndex(of: ":") else { continue }
             headers[line[..<colon].lowercased()] = line[line.index(after: colon)...].trimmingCharacters(in: .whitespaces)
         }
-        guard bytes.distance(from: end.upperBound, to: bytes.endIndex) >= Int(headers["content-length"] ?? "0") ?? 0 else { return nil }
-        return Request(method: String(first[0]), path: String(first[1]), headers: headers)
+        let body = bytes[end.upperBound...]
+        guard body.count >= Int(headers["content-length"] ?? "0") ?? 0 else { return nil }
+        return Request(method: String(first[0]), path: String(first[1]), headers: headers, body: String(decoding: body, as: UTF8.self))
     }
 
     private static func respond(to request: Request) -> Data {
