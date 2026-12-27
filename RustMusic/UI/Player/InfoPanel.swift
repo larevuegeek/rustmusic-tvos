@@ -61,13 +61,13 @@ struct InfoPanel: View {
 
     private func technical(_ details: TrackDetails?) -> [InfoRow] {
         let resolution = [
-            track.bitsPerSample.flatMap { $0 > 1 ? "\($0) bit" : nil },
-            formatKhz(track.sampleRate).map { "\($0) kHz" },
+            bitsLabel(track.bitsPerSample),
+            khzLabel(track.sampleRate),
         ].compactMap { $0 }.joined(separator: " · ")
         return [
             InfoRow(String(localized: "Format", comment: "Fiche du morceau : format audio"), track.formatName),
             InfoRow(String(localized: "Résolution", comment: "Fiche du morceau : bits et kHz"), resolution.isEmpty ? nil : resolution),
-            InfoRow(String(localized: "Débit", comment: "Fiche du morceau : débit audio"), kbps(track.bitrate).map { "\($0) kb/s" }),
+            InfoRow(String(localized: "Débit", comment: "Fiche du morceau : débit audio"), bitrateLabel(track.bitrate)),
             InfoRow(String(localized: "Canaux", comment: "Fiche du morceau"), track.channels.map(channelsText)),
             InfoRow(String(localized: "Durée", comment: "Fiche du morceau"), track.duration.map { formatTime($0) }),
             InfoRow(

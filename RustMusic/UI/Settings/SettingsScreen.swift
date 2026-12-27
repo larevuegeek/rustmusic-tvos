@@ -96,10 +96,9 @@ final class SerialWrites {
 /// La politique de confidentialité des apps (exigée par les stores), sur le site, dans la langue de
 /// l'app : le français à la racine, les autres langues sous leur code.
 let privacyPolicyURL: URL = {
-    let language = Bundle.main.preferredLocalizations.first.map { String($0.prefix(2)) } ?? "en"
-    let path = switch language {
+    let path = switch appLanguage {
     case "fr": "privacy/apps"
-    case "es", "de", "it": "\(language)/privacy/apps"
+    case "es", "de", "it", "ru": "\(appLanguage)/privacy/apps"
     default: "en/privacy/apps"
     }
     return URL(string: "https://rustmusic.dev/\(path)")!

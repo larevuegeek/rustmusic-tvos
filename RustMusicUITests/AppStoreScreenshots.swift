@@ -2,7 +2,7 @@ import XCTest
 
 /// Les captures de la fiche App Store (Apple TV, 3840 × 2160), en mode démo, dans une langue.
 ///
-/// Ne tourne que si `STORE_LANG` est donné (fr, en, es, de ou it), sinon le test est sauté :
+/// Ne tourne que si `STORE_LANG` est donné (fr, en, es, de, it ou ru), sinon le test est sauté :
 ///
 ///     TEST_RUNNER_STORE_LANG=en TEST_RUNNER_SCREENSHOT_DIR=<dossier> xcodebuild … \
 ///       -only-testing:RustMusicUITests/AppStoreScreenshots test
@@ -16,8 +16,9 @@ final class AppStoreScreenshots: RemoteTestCase {
         "es": ["listen": "Escuchar", "mixes": "Mixes", "albums": "Álbumes", "search": "Buscar", "settings": "Ajustes", "lyrics": "Letras"],
         "de": ["listen": "Anhören", "mixes": "Mixe", "albums": "Alben", "search": "Suchen", "settings": "Einstellungen", "lyrics": "Songtext"],
         "it": ["listen": "Ascolta", "mixes": "Mix", "albums": "Album", "search": "Cerca", "settings": "Impostazioni", "lyrics": "Testo"],
+        "ru": ["listen": "Слушать", "mixes": "Миксы", "albums": "Альбомы", "search": "Поиск", "settings": "Настройки", "lyrics": "Текст"],
     ]
-    private static let locales = ["fr": "fr_FR", "en": "en_US", "es": "es_ES", "de": "de_DE", "it": "it_IT"]
+    private static let locales = ["fr": "fr_FR", "en": "en_US", "es": "es_ES", "de": "de_DE", "it": "it_IT", "ru": "ru_RU"]
 
     private var lang = "fr"
     private func label(_ key: String) -> String { Self.labels[lang]![key]! }

@@ -50,8 +50,8 @@ nonisolated extension Track {
     var qualityLine: String? {
         let parts = [
             formatName,
-            bitsPerSample.flatMap { $0 > 1 ? "\($0) bit" : nil },
-            formatKhz(sampleRate).map { "\($0) kHz" },
+            bitsLabel(bitsPerSample),
+            khzLabel(sampleRate),
         ].compactMap { $0 }
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }

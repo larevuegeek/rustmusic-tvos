@@ -57,6 +57,12 @@
             "state" : "translated",
             "value" : "RustMusic cerca i server RustMusic della tua rete locale."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RustMusic ищет серверы RustMusic в вашей локальной сети."
+          }
         }
       }
     }

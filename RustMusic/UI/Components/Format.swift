@@ -6,6 +6,9 @@ import Foundation
 // utilisables hors du fil principal (tris, préparation de listes). `locale` : celle de l'iPhone,
 // sauf dans les tests.
 
+/// La langue de l'app (« fr », « ru »…) : celle de ses textes, pas celle de la région.
+nonisolated let appLanguage = String((Bundle.main.preferredLocalizations.first ?? "fr").prefix(2))
+
 /// « 3:51 », « 1:02:03 » : une position ou une durée de morceau ; absente ou négative, « 0:00 ».
 nonisolated func formatTime(_ seconds: Double?, locale: Locale = .current) -> String {
     let raw = seconds ?? 0
@@ -59,6 +62,22 @@ nonisolated func formatKhz(_ rate: Int?, locale: Locale = .current) -> String? {
 nonisolated func kbps(_ bitrate: Int?) -> Int? {
     guard let bitrate, bitrate > 0 else { return nil }
     return bitrate > 10_000 ? bitrate / 1000 : bitrate
+}
+
+/// « 24 bit » (« 24 бит » en russe) ; nil si la résolution est inconnue.
+nonisolated func bitsLabel(_ bits: Int?, language: String = appLanguage) -> String? {
+    guard let bits, bits > 1 else { return nil }
+    return language == "ru" ? "\(bits) бит" : "\(bits) bit"
+}
+
+/// « 44,1 kHz » (« 44,1 кГц » en russe) ; nil si la fréquence est inconnue.
+nonisolated func khzLabel(_ rate: Int?, language: String = appLanguage) -> String? {
+    formatKhz(rate).map { language == "ru" ? "\($0) кГц" : "\($0) kHz" }
+}
+
+/// « 320 kb/s » (« 320 кбит/с » en russe) ; nil si le débit est inconnu. `unit` : l'unité hors du russe.
+nonisolated func bitrateLabel(_ bitrate: Int?, unit: String = "kb/s", language: String = appLanguage) -> String? {
+    kbps(bitrate).map { language == "ru" ? "\($0) кбит/с" : "\($0) \(unit)" }
 }
 
 /// Les façons de dire une taille, selon ce qu'on mesure.

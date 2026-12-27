@@ -35,7 +35,7 @@ nonisolated let fixedMixes: [Mix] = [
     Mix(kind: "oublies", title: String(localized: "Redécouvrir", comment: "Nom d'un mix : des titres pas écoutés depuis longtemps"),
         subtitle: String(localized: "Des titres que vous n'avez pas écoutés depuis longtemps"),
         tag: String(localized: "OUBLIÉS", comment: "Étiquette en capitales du mix « Redécouvrir »"), hue: 195),
-    Mix(kind: "hires", title: "Hi-Res", subtitle: String(localized: "Qualité studio, 24 bits et plus"), tag: "24 BIT +", hue: 40),
+    Mix(kind: "hires", title: "Hi-Res", subtitle: String(localized: "Qualité studio, 24 bits et plus"), tag: appLanguage == "ru" ? "24 БИТА +" : "24 BIT +", hue: 40),
     Mix(kind: "hasard", title: String(localized: "Au hasard", comment: "Nom d'un mix : toute la bibliothèque mélangée"),
         subtitle: String(localized: "Toute votre bibliothèque, mélangée"),
         tag: String(localized: "ALÉATOIRE", comment: "Étiquette en capitales du mix « Au hasard »"), hue: 280),

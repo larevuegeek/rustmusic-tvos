@@ -18,7 +18,7 @@ struct ColorSwatches: View {
     var body: some View {
         let custom = !accentPresets.contains { $0.1.hexString == selected }
         LazyVGrid(columns: Array(repeating: GridItem(.fixed(70), spacing: 30), count: (accentPresets.count + 1) / 2), alignment: .leading, spacing: 30) {
-            ForEach(accentPresets, id: \.0) { name, color in
+            ForEach(accentPresets, id: \.1) { name, color in
                 ColorSwatch(name: name, color: color, selected: color.hexString == selected) { onPick(color.hexString) }
             }
             ColorSwatch(

@@ -26,13 +26,29 @@ struct LocalizationTests {
         #expect(String(localized: "\(3) titres gardés dans « \(name) »", bundle: fr) == "3 titres gardés dans « Soirée »")
     }
 
-    @Test(arguments: ["fr", "en", "es", "de", "it"])
+    @Test(arguments: ["fr", "en", "es", "de", "it", "ru"])
     func `chaque langue est livrée avec l'app`(language: String) throws {
         let b = try bundle(language)
         // Un texte de l'app, traduit (en français : le texte lui-même)
         let text = String(localized: "Bibliothèque", bundle: b)
         #expect(!text.isEmpty)
         if language != "fr" { #expect(text != "Bibliothèque") }
+    }
+
+    @Test(arguments: [(1, "1 трек"), (3, "3 трека"), (5, "5 треков"), (11, "11 треков"), (21, "21 трек"), (22, "22 трека")])
+    func `le russe accorde selon ses trois formes`(count: Int, expected: String) throws {
+        // La région choisit la règle du pluriel, le catalogue ses formes
+        #expect(String(localized: "\(count) titres", bundle: try bundle("ru"), locale: Locale(identifier: "ru_RU")) == expected)
+    }
+
+    @Test func `le russe garde le second argument d'un pluriel, et ses unités`() throws {
+        let ru = try bundle("ru")
+        let name = "Вечер"
+        #expect(String(localized: "\(3) titres gardés dans « \(name) »", bundle: ru, locale: Locale(identifier: "ru_RU")) == "3 трека сохранено в «Вечер»")
+        #expect(bitsLabel(24, language: "ru") == "24 бит")
+        #expect(bitrateLabel(320_000, language: "ru") == "320 кбит/с")
+        #expect(khzLabel(96_000, language: "ru") == "96 кГц")
+        #expect(bitsLabel(16, language: "fr") == "16 bit" && bitsLabel(1) == nil)
     }
 
     /// Les intitulés des mix arrivent en français du serveur : l'app les traduit par leur clé.

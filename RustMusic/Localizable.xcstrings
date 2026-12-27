@@ -26,6 +26,12 @@
             "state" : "translated",
             "value" : "«%@» dovrà accedere di nuovo per raggiungere la tua musica."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чтобы снова слушать вашу музыку, на «%@» нужно будет войти заново."
+          }
         }
       }
     },
@@ -53,6 +59,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "«Senza perdita» invia il file originale quando l'Apple TV sa riprodurlo (FLAC, MP3, AAC, ALAC, WAV). Gli altri formati (DSD, SACD, APE, Opus…) vengono convertiti in FLAC dal server."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«Без потерь» отправляет исходный файл, если Apple TV может его воспроизвести (FLAC, MP3, AAC, ALAC, WAV). Другие форматы (DSD, SACD, APE, Opus…) сервер преобразует в FLAC."
           }
         }
       }
@@ -89,6 +101,12 @@
             "state" : "translated",
             "value" : "%1$@ %2$lld%%"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ %2$lld %%"
+          }
         }
       }
     },
@@ -117,6 +135,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ di ascolto"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ музыки"
           }
         }
       }
@@ -147,6 +171,12 @@
             "state" : "translated",
             "value" : "%@ e altri"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ и другие"
+          }
         }
       }
     },
@@ -175,6 +205,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ GB"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ГБ"
           }
         }
       }
@@ -205,6 +241,12 @@
             "state" : "translated",
             "value" : "%@ KB"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ КБ"
+          }
         }
       }
     },
@@ -233,6 +275,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ MB"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ МБ"
           }
         }
       }
@@ -263,6 +311,12 @@
             "state" : "translated",
             "value" : "%@ B"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Б"
+          }
         }
       }
     },
@@ -291,6 +345,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ TB"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ТБ"
           }
         }
       }
@@ -321,6 +381,12 @@
             "state" : "translated",
             "value" : "%@, selezionato"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, выбрано"
+          }
         }
       }
     },
@@ -345,6 +411,12 @@
           }
         },
         "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld"
+          }
+        },
+        "ru" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld"
@@ -431,6 +503,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld album"
+          }
+        },
+        "ru" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld альбома"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld альбомов"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld альбом"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld альбома"
+                }
+              }
+            }
           }
         }
       }
@@ -555,6 +657,46 @@
             "state" : "translated",
             "value" : "%1$lld album dal %2$@ al %3$@"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$#@count@"
+          },
+          "substitutions" : {
+            "count" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "few" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg альбома с %2$@ по %3$@"
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg альбомов с %2$@ по %3$@"
+                    }
+                  },
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg альбом с %2$@ по %3$@"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg альбома с %2$@ по %3$@"
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -633,6 +775,36 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld artisti"
+                }
+              }
+            }
+          }
+        },
+        "ru" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld исполнителя"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld исполнителей"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld исполнитель"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld исполнителя"
                 }
               }
             }
@@ -732,6 +904,36 @@
               }
             }
           }
+        },
+        "ru" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld канала"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld каналов"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld канал"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld канала"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -773,6 +975,12 @@
             "state" : "translated",
             "value" : "%lld in attesa"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld в очереди"
+          }
         }
       }
     },
@@ -802,6 +1010,12 @@
             "state" : "translated",
             "value" : "%lld GB"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld ГБ"
+          }
         }
       }
     },
@@ -830,6 +1044,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld h"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld ч"
           }
         }
       }
@@ -866,6 +1086,12 @@
             "state" : "translated",
             "value" : "%1$lld h %2$@"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld ч %2$@"
+          }
         }
       }
     },
@@ -900,6 +1126,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$lld h %2$lld min"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld ч %2$lld мин"
           }
         }
       }
@@ -936,6 +1168,12 @@
             "state" : "translated",
             "value" : "%1$lld g %2$lld h"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld д %2$lld ч"
+          }
         }
       }
     },
@@ -964,6 +1202,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld min"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld мин"
           }
         }
       }
@@ -1042,6 +1286,36 @@
               }
             }
           }
+        },
+        "ru" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld минуты"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld минут"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld минута"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld минуты"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -1070,6 +1344,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld MB"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld МБ"
           }
         }
       }
@@ -1150,6 +1430,36 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld brani conservati"
+                }
+              }
+            }
+          }
+        },
+        "ru" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld трека сохранено"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld треков сохранено"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld трек сохранён"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld трека сохранено"
                 }
               }
             }
@@ -1248,6 +1558,36 @@
               }
             }
           }
+        },
+        "ru" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ярлыка скрыто"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ярлыков скрыто"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ярлык скрыт"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld ярлыка скрыто"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -1315,6 +1655,36 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld estratti a caso ogni giorno"
+                }
+              }
+            }
+          }
+        },
+        "ru" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld выбираются наугад каждый день"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld выбираются наугад каждый день"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld выбирается наугад каждый день"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld выбираются наугад каждый день"
                 }
               }
             }
@@ -1397,6 +1767,36 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld brani"
+                }
+              }
+            }
+          }
+        },
+        "ru" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld трека"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld треков"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld трек"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld трека"
                 }
               }
             }
@@ -1524,6 +1924,46 @@
               }
             }
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$#@count@"
+          },
+          "substitutions" : {
+            "count" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "few" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg трека сохранено в «%2$@»"
+                    }
+                  },
+                  "many" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg треков сохранено в «%2$@»"
+                    }
+                  },
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg трек сохранён в «%2$@»"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%arg трека сохранено в «%2$@»"
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -1619,6 +2059,36 @@
               }
             }
           }
+        },
+        "ru" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld трека подходят под эти ингредиенты"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld треков подходят под эти ингредиенты"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld трек подходит под эти ингредиенты"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld трека подходят под эти ингредиенты"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -1654,6 +2124,12 @@
             "state" : "translated",
             "value" : "%1$lldh%2$@"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lldч%2$@"
+          }
         }
       }
     },
@@ -1682,6 +2158,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "< 1 MB"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "< 1 МБ"
           }
         }
       }
@@ -1712,6 +2194,12 @@
             "state" : "translated",
             "value" : "1 ora"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 час"
+          }
         }
       }
     },
@@ -1740,6 +2228,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Azzurro"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Голубой"
           }
         }
       }
@@ -1770,6 +2264,12 @@
             "state" : "translated",
             "value" : "Lime"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Лаймовый"
+          }
         }
       }
     },
@@ -1797,6 +2297,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Colore personalizzato"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Свой цвет"
           }
         }
       }
@@ -1827,6 +2333,12 @@
             "state" : "translated",
             "value" : "Lampone"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Малиновый"
+          }
         }
       }
     },
@@ -1855,6 +2367,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fucsia"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фуксия"
           }
         }
       }
@@ -1885,6 +2403,12 @@
             "state" : "translated",
             "value" : "Icona %lld"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Значок %lld"
+          }
         }
       }
     },
@@ -1913,6 +2437,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Iniziale del nome"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Первая буква имени"
           }
         }
       }
@@ -1943,6 +2473,12 @@
             "state" : "translated",
             "value" : "Giallo"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Жёлтый"
+          }
         }
       }
     },
@@ -1970,6 +2506,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La foto attuale verrà rimossa al salvataggio."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Текущее фото будет удалено при сохранении."
           }
         }
       }
@@ -1999,6 +2541,12 @@
             "state" : "translated",
             "value" : "Modifica profilo"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изменить профиль"
+          }
         }
       }
     },
@@ -2026,6 +2574,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nome, icona e colore"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Имя, значок и цвет"
           }
         }
       }
@@ -2056,6 +2610,12 @@
             "state" : "translated",
             "value" : "Foto attuale"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Текущее фото"
+          }
         }
       }
     },
@@ -2083,6 +2643,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Profilo modificato"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Профиль изменён"
           }
         }
       }
@@ -2113,6 +2679,12 @@
             "state" : "translated",
             "value" : "A"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "До"
+          }
         }
       }
     },
@@ -2141,6 +2713,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "adesso"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "только что"
           }
         }
       }
@@ -2171,6 +2749,12 @@
             "state" : "translated",
             "value" : "Informazioni"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "О приложении"
+          }
         }
       }
     },
@@ -2199,6 +2783,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A seguire"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Далее"
           }
         }
       }
@@ -2229,6 +2819,12 @@
             "state" : "translated",
             "value" : "AAAA-MM-GG"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ГГГГ-ММ-ДД"
+          }
         }
       }
     },
@@ -2256,6 +2852,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "AAC 160 kbit/s"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AAC 160 кбит/с"
           }
         }
       }
@@ -2285,6 +2887,12 @@
             "state" : "translated",
             "value" : "AAC 320 kbit/s"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AAC 320 кбит/с"
+          }
         }
       }
     },
@@ -2312,6 +2920,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Accesso negato"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Доступ запрещён"
           }
         }
       }
@@ -2342,6 +2956,12 @@
             "state" : "translated",
             "value" : "Attivo %@"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Активность: %@"
+          }
         }
       }
     },
@@ -2369,6 +2989,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Attivo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Включено"
           }
         }
       }
@@ -2398,6 +3024,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ATTIVA"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ВКЛЮЧЕНА"
           }
         }
       }
@@ -2494,6 +3126,36 @@
               }
             }
           }
+        },
+        "ru" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Включена · %lld резервных кода"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Включена · %lld резервных кодов"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Включена · %lld резервный код"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Включена · %lld резервного кода"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -2521,6 +3183,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Attiva AirPlay e UPnP"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Включить AirPlay и UPnP"
           }
         }
       }
@@ -2550,6 +3218,12 @@
             "state" : "translated",
             "value" : "Admin"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Админ"
+          }
         }
       }
     },
@@ -2577,6 +3251,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Indirizzo del server"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Адрес сервера"
           }
         }
       }
@@ -2607,6 +3287,12 @@
             "state" : "translated",
             "value" : "Indirizzo non valido"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Неверный адрес"
+          }
         }
       }
     },
@@ -2635,6 +3321,12 @@
             "state" : "translated",
             "value" : "Mi piace"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавить в любимые"
+          }
         }
       }
     },
@@ -2662,6 +3354,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "AirPlay e UPnP sono disattivati sul server: non cerca i dispositivi della rete."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AirPlay и UPnP выключены на сервере: он не ищет устройства в сети."
           }
         }
       }
@@ -2692,6 +3390,12 @@
             "state" : "translated",
             "value" : "Aggiunti di recente"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Недавно добавленные"
+          }
         }
       }
     },
@@ -2719,6 +3423,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aggiunto alla coda"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавлено в очередь"
           }
         }
       }
@@ -2748,6 +3458,12 @@
             "state" : "translated",
             "value" : "Aggiungi 5 minuti"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавить 5 минут"
+          }
         }
       }
     },
@@ -2775,6 +3491,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aggiungi alla coda"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавить в очередь"
           }
         }
       }
@@ -2804,6 +3526,12 @@
             "state" : "translated",
             "value" : "Aggiungi un ingrediente"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавить ингредиент"
+          }
         }
       }
     },
@@ -2831,6 +3559,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aggiungi almeno un ingrediente completo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавьте хотя бы один заполненный ингредиент"
           }
         }
       }
@@ -2860,6 +3594,12 @@
             "state" : "translated",
             "value" : "Aggiungi cartelle di musica dall'interfaccia web del server, poi avvia una scansione."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавьте папки с музыкой в веб-интерфейсе сервера, затем запустите сканирование."
+          }
         }
       }
     },
@@ -2888,6 +3628,12 @@
             "state" : "translated",
             "value" : "Aggiungi brani dall'app per iPhone o dall'interfaccia web."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавьте в него треки из приложения для iPhone или веб-интерфейса."
+          }
         }
       }
     },
@@ -2915,6 +3661,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aggiunti di recente"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Недавно добавленные"
           }
         }
       }
@@ -2945,6 +3697,12 @@
             "state" : "translated",
             "value" : "Album"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Альбом"
+          }
         }
       }
     },
@@ -2973,6 +3731,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Album · %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Альбом · %@"
           }
         }
       }
@@ -3003,6 +3767,12 @@
             "state" : "translated",
             "value" : "album"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "альбомы"
+          }
         }
       }
     },
@@ -3031,6 +3801,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Album"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Альбомы"
           }
         }
       }
@@ -3061,6 +3837,12 @@
             "state" : "translated",
             "value" : "Casuale"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вперемешку"
+          }
         }
       }
     },
@@ -3090,6 +3872,12 @@
             "state" : "translated",
             "value" : "CASUALE"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "СЛУЧАЙНО"
+          }
         }
       }
     },
@@ -3118,6 +3906,12 @@
             "state" : "translated",
             "value" : "Vai all'album"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перейти к альбому"
+          }
         }
       }
     },
@@ -3145,6 +3939,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vai all'artista"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перейти к исполнителю"
           }
         }
       }
@@ -3175,6 +3975,12 @@
             "state" : "translated",
             "value" : "Vai in Impostazioni › App mobili"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перейдите в Настройки › Мобильные приложения"
+          }
         }
       }
     },
@@ -3203,6 +4009,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ambra"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Янтарный"
           }
         }
       }
@@ -3233,6 +4045,12 @@
             "state" : "translated",
             "value" : "Anno"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Год"
+          }
         }
       }
     },
@@ -3262,6 +4080,12 @@
             "state" : "translated",
             "value" : "Anni %@"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@-е"
+          }
         }
       }
     },
@@ -3289,6 +4113,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Annuncia il brano in corso"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сообщать о текущем треке"
           }
         }
       }
@@ -3318,6 +4148,12 @@
             "state" : "translated",
             "value" : "Annulla"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отмена"
+          }
         }
       }
     },
@@ -3345,6 +4181,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anteprima"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Предпросмотр"
           }
         }
       }
@@ -3375,6 +4217,12 @@
             "state" : "translated",
             "value" : "Abbina"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подключить"
+          }
         }
       }
     },
@@ -3404,6 +4252,12 @@
             "state" : "translated",
             "value" : "Dispositivo"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Устройство"
+          }
         }
       }
     },
@@ -3431,6 +4285,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dispositivo rimosso"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Устройство удалено"
           }
         }
       }
@@ -3460,6 +4320,12 @@
             "state" : "translated",
             "value" : "Dispositivi connessi"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подключённые устройства"
+          }
         }
       }
     },
@@ -3488,6 +4354,12 @@
             "state" : "translated",
             "value" : "Aspetto"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оформление"
+          }
         }
       }
     },
@@ -3515,6 +4387,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stop a fine brano"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Остановка в конце трека"
           }
         }
       }
@@ -3545,6 +4423,12 @@
             "state" : "translated",
             "value" : "Stop tra %@"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Остановка через %@"
+          }
         }
       }
     },
@@ -3573,6 +4457,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Artista"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Исполнитель"
           }
         }
       }
@@ -3603,6 +4493,12 @@
             "state" : "translated",
             "value" : "Artista dell'album"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Исполнитель альбома"
+          }
         }
       }
     },
@@ -3631,6 +4527,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "artisti"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "исполнители"
           }
         }
       }
@@ -3661,6 +4563,12 @@
             "state" : "translated",
             "value" : "Artisti"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Исполнители"
+          }
         }
       }
     },
@@ -3688,6 +4596,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Artisti simili"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Похожие исполнители"
           }
         }
       }
@@ -3717,6 +4631,12 @@
             "state" : "translated",
             "value" : "Artisti, album, brani…"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Исполнители, альбомы, треки…"
+          }
         }
       }
     },
@@ -3744,6 +4664,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Attraverso i decenni"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сквозь десятилетия"
           }
         }
       }
@@ -3774,6 +4700,12 @@
             "state" : "translated",
             "value" : "A caso"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Наугад"
+          }
         }
       }
     },
@@ -3803,6 +4735,12 @@
             "state" : "translated",
             "value" : "Almeno uno"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Хотя бы один"
+          }
         }
       }
     },
@@ -3830,6 +4768,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nessun album"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет альбомов"
           }
         }
       }
@@ -3859,6 +4803,12 @@
             "state" : "translated",
             "value" : "Nessun dispositivo trovato. Verifica che sia acceso e sulla stessa rete del server."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Устройства не найдены. Проверьте, что устройство включено и находится в одной сети с сервером."
+          }
         }
       }
     },
@@ -3886,6 +4836,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nessun brano in questa cartella."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В этой папке нет треков."
           }
         }
       }
@@ -3915,6 +4871,12 @@
             "state" : "translated",
             "value" : "Nessun brano ascoltato per ora."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пока ничего не прослушано."
+          }
         }
       }
     },
@@ -3942,6 +4904,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nessun profilo di ascolto su questo account"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В этом аккаунте нет профилей прослушивания"
           }
         }
       }
@@ -3971,6 +4939,12 @@
             "state" : "translated",
             "value" : "Nessuna scorciatoia nascosta"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет скрытых ярлыков"
+          }
         }
       }
     },
@@ -3998,6 +4972,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nessun risultato"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ничего не найдено"
           }
         }
       }
@@ -4027,6 +5007,12 @@
             "state" : "translated",
             "value" : "Nessun server configurato"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сервер не настроен"
+          }
         }
       }
     },
@@ -4054,6 +5040,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nessun server rilevato"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Серверы не найдены"
           }
         }
       }
@@ -4083,6 +5075,12 @@
             "state" : "translated",
             "value" : "Nessun brano preferito"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет любимых треков"
+          }
         }
       }
     },
@@ -4110,6 +5108,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nessun brano segue ancora questi ingredienti."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пока ни один трек не подходит под эти ингредиенты."
           }
         }
       }
@@ -4139,6 +5143,12 @@
             "state" : "translated",
             "value" : "Nessuna libreria su questo profilo"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В этом профиле нет медиатеки"
+          }
         }
       }
     },
@@ -4166,6 +5176,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Autorizza su Last.fm"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешите доступ на Last.fm"
           }
         }
       }
@@ -4196,6 +5212,12 @@
             "state" : "translated",
             "value" : "Altro"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Другое"
+          }
         }
       }
     },
@@ -4225,6 +5247,12 @@
             "state" : "translated",
             "value" : "Avanti di 10 secondi"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вперёд на 10 секунд"
+          }
         }
       }
     },
@@ -4253,6 +5281,12 @@
             "state" : "translated",
             "value" : "Con i brani preferiti"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вместе с любимыми треками"
+          }
         }
       }
     },
@@ -4280,6 +5314,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Libreria"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Медиатека"
           }
         }
       }
@@ -4310,6 +5350,12 @@
             "state" : "translated",
             "value" : "Libreria demo"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Демо-медиатека"
+          }
         }
       }
     },
@@ -4337,6 +5383,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Libreria vuota"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Медиатека пуста"
           }
         }
       }
@@ -4367,6 +5419,12 @@
             "state" : "translated",
             "value" : "Benvenuto"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добро пожаловать"
+          }
         }
       }
     },
@@ -4395,6 +5453,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Blu"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Синий"
           }
         }
       }
@@ -4425,6 +5489,12 @@
             "state" : "translated",
             "value" : "Buon pomeriggio"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добрый день"
+          }
         }
       }
     },
@@ -4453,6 +5523,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Buon pomeriggio, %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добрый день, %@"
           }
         }
       }
@@ -4483,6 +5559,12 @@
             "state" : "translated",
             "value" : "Buongiorno"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Доброе утро"
+          }
         }
       }
     },
@@ -4511,6 +5593,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Buongiorno, %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Доброе утро, %@"
           }
         }
       }
@@ -4541,6 +5629,12 @@
             "state" : "translated",
             "value" : "Buonasera"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добрый вечер"
+          }
         }
       }
     },
@@ -4570,6 +5664,12 @@
             "state" : "translated",
             "value" : "Buonasera, %@"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добрый вечер, %@"
+          }
         }
       }
     },
@@ -4598,6 +5698,12 @@
             "state" : "translated",
             "value" : "Cache di ascolto"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Кэш прослушивания"
+          }
         }
       }
     },
@@ -4625,6 +5731,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cache di ascolto svuotata"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Кэш прослушивания очищен"
           }
         }
       }
@@ -4661,6 +5773,12 @@
             "state" : "translated",
             "value" : "Vuota"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пусто"
+          }
         }
       }
     },
@@ -4690,6 +5808,12 @@
             "state" : "translated",
             "value" : "Canali"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Каналы"
+          }
         }
       }
     },
@@ -4717,6 +5841,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Questo mix è ancora vuoto"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Этот микс пока пуст"
           }
         }
       }
@@ -4746,6 +5876,12 @@
             "state" : "translated",
             "value" : "Questo brano non ha un testo salvato."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для этого трека нет сохранённого текста."
+          }
         }
       }
     },
@@ -4773,6 +5909,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Non è un server RustMusic"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Это не сервер RustMusic"
           }
         }
       }
@@ -4802,6 +5944,12 @@
             "state" : "translated",
             "value" : "Questo server non è ancora installato: completa l'installazione dalla sua interfaccia web."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Этот сервер ещё не настроен: завершите установку в его веб-интерфейсе."
+          }
         }
       }
     },
@@ -4829,6 +5977,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Quello del tuo account RustMusic"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пароль вашего аккаунта RustMusic"
           }
         }
       }
@@ -4858,6 +6012,12 @@
             "state" : "translated",
             "value" : "Questa Apple TV"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Эта Apple TV"
+          }
         }
       }
     },
@@ -4885,6 +6045,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Questa Apple TV verrà rimossa dai dispositivi connessi del tuo account."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Эта Apple TV будет удалена из подключённых устройств вашего аккаунта."
           }
         }
       }
@@ -4915,6 +6081,12 @@
             "state" : "translated",
             "value" : "Cambia"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сменить"
+          }
         }
       }
     },
@@ -4942,6 +6114,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cambia profilo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сменить профиль"
           }
         }
       }
@@ -4971,6 +6149,12 @@
             "state" : "translated",
             "value" : "Cambia password"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сменить пароль"
+          }
         }
       }
     },
@@ -4998,6 +6182,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ogni giorno RustMusic estrae a caso brani che seguono i tuoi ingredienti."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Каждый день RustMusic наугад выбирает треки, подходящие под ваши ингредиенты."
           }
         }
       }
@@ -5027,6 +6217,12 @@
             "state" : "translated",
             "value" : "Ogni brano allo stesso livello: ideale in riproduzione casuale"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все треки на одном уровне: удобно вперемешку"
+          }
         }
       }
     },
@@ -5054,6 +6250,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ogni profilo conserva i suoi preferiti, le sue playlist e la sua cronologia."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У каждого профиля свои любимые треки, плейлисты и история."
           }
         }
       }
@@ -5083,6 +6285,12 @@
             "state" : "translated",
             "value" : "Caricamento interrotto"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загрузка прервана"
+          }
         }
       }
     },
@@ -5110,6 +6318,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cerca di nuovo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Искать снова"
           }
         }
       }
@@ -5139,6 +6353,12 @@
             "state" : "translated",
             "value" : "Scegli questo profilo"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выбрать этот профиль"
+          }
         }
       }
     },
@@ -5166,6 +6386,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Scegli prima un server"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сначала выберите сервер"
           }
         }
       }
@@ -5196,6 +6422,12 @@
             "state" : "translated",
             "value" : "Scegli il tuo disco: ogni profilo ha i suoi preferiti, le sue playlist e la sua cronologia."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выберите свою пластинку: у каждого профиля своё избранное, плейлисты и история."
+          }
         }
       }
     },
@@ -5225,6 +6457,12 @@
             "state" : "translated",
             "value" : "Chiaro"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Светлая"
+          }
         }
       }
     },
@@ -5252,6 +6490,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Chiave API Last.fm da impostare dall'interfaccia web"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ключ API Last.fm задаётся в веб-интерфейсе"
           }
         }
       }
@@ -5282,6 +6526,12 @@
             "state" : "translated",
             "value" : "CODICE"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "КОД"
+          }
         }
       }
     },
@@ -5310,6 +6560,12 @@
             "state" : "translated",
             "value" : "Codice di abbinamento"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Код подключения"
+          }
         }
       }
     },
@@ -5337,6 +6593,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Codice di autenticazione a due fattori"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Код двухфакторной аутентификации"
           }
         }
       }
@@ -5367,6 +6629,12 @@
             "state" : "translated",
             "value" : "Codice QR"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR-код"
+          }
         }
       }
     },
@@ -5395,6 +6663,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Collezione"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Коллекция"
           }
         }
       }
@@ -5425,6 +6699,12 @@
             "state" : "translated",
             "value" : "Inizia alle %@"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Начнётся в %@"
+          }
         }
       }
     },
@@ -5453,6 +6733,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Commento"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Комментарий"
           }
         }
       }
@@ -5483,6 +6769,12 @@
             "state" : "translated",
             "value" : "Compilation"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сборники"
+          }
         }
       }
     },
@@ -5510,6 +6802,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Completa un ingrediente"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Заполните ингредиент"
           }
         }
       }
@@ -5540,6 +6838,12 @@
             "state" : "translated",
             "value" : "Compositore"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Композитор"
+          }
         }
       }
     },
@@ -5567,6 +6871,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Compresso"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сжатый формат"
           }
         }
       }
@@ -5597,6 +6907,12 @@
             "state" : "translated",
             "value" : "Account %@"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Аккаунт %@"
+          }
         }
       }
     },
@@ -5626,6 +6942,12 @@
             "state" : "translated",
             "value" : "Condizione"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Условие"
+          }
         }
       }
     },
@@ -5653,6 +6975,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Conferma"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторите пароль"
           }
         }
       }
@@ -5683,6 +7011,12 @@
             "state" : "translated",
             "value" : "Connesso"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В сети"
+          }
         }
       }
     },
@@ -5712,6 +7046,12 @@
             "state" : "translated",
             "value" : "Accesso"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вход"
+          }
         }
       }
     },
@@ -5739,6 +7079,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Continua"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продолжить"
           }
         }
       }
@@ -5768,6 +7114,12 @@
             "state" : "translated",
             "value" : "Colore d'accento"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Акцентный цвет"
+          }
         }
       }
     },
@@ -5795,6 +7147,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Creato sul desktop, lasciato invariato"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Создано на компьютере, сохраняется как есть"
           }
         }
       }
@@ -5824,6 +7182,12 @@
             "state" : "translated",
             "value" : "Crea il mix"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Создать микс"
+          }
         }
       }
     },
@@ -5851,6 +7215,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Crea un mix"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Создать микс"
           }
         }
       }
@@ -5881,6 +7251,12 @@
             "state" : "translated",
             "value" : "Crea un codice di abbinamento"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Создайте код подключения"
+          }
         }
       }
     },
@@ -5910,6 +7286,12 @@
             "state" : "translated",
             "value" : "Ciano"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Циан"
+          }
         }
       }
     },
@@ -5937,6 +7319,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dello stesso genere"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В том же жанре"
           }
         }
       }
@@ -5967,6 +7355,12 @@
             "state" : "translated",
             "value" : "Da"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "От"
+          }
         }
       }
     },
@@ -5996,6 +7390,12 @@
             "state" : "translated",
             "value" : "Bitrate"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Битрейт"
+          }
         }
       }
     },
@@ -6023,6 +7423,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Già ascoltati"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Уже прослушано"
           }
         }
       }
@@ -6052,6 +7458,12 @@
             "state" : "translated",
             "value" : "Scollega"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отключить"
+          }
         }
       }
     },
@@ -6079,6 +7491,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Scollegare %@?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отключить %@?"
           }
         }
       }
@@ -6109,6 +7527,12 @@
             "state" : "translated",
             "value" : "Demo di RustMusic"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Демо RustMusic"
+          }
         }
       }
     },
@@ -6137,6 +7561,12 @@
             "state" : "translated",
             "value" : "Brani che non ascolti da molto tempo"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Треки, которые вы давно не слушали"
+          }
         }
       }
     },
@@ -6164,6 +7594,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Disattivo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выключено"
           }
         }
       }
@@ -6194,6 +7630,12 @@
             "state" : "translated",
             "value" : "Disattivata"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выключена"
+          }
         }
       }
     },
@@ -6222,6 +7664,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "DISATTIVA"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ВЫКЛЮЧЕНА"
           }
         }
       }
@@ -6252,6 +7700,12 @@
             "state" : "translated",
             "value" : "Disattivata · da attivare dall'interfaccia web"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выключена · включается в веб-интерфейсе"
+          }
         }
       }
     },
@@ -6281,6 +7735,12 @@
             "state" : "translated",
             "value" : "Disattiva"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выключить"
+          }
         }
       }
     },
@@ -6308,6 +7768,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Disattiva riproduzione casuale"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выключить перемешивание"
           }
         }
       }
@@ -6338,6 +7804,12 @@
             "state" : "translated",
             "value" : "Sposta giù"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переместить ниже"
+          }
         }
       }
     },
@@ -6366,6 +7838,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Disco"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Диск"
           }
         }
       }
@@ -6396,6 +7874,12 @@
             "state" : "translated",
             "value" : "Disco %lld"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Диск %lld"
+          }
         }
       }
     },
@@ -6423,6 +7907,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dai un nome al mix"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дайте миксу название"
           }
         }
       }
@@ -6453,6 +7943,12 @@
             "state" : "translated",
             "value" : "Cartella"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Папка"
+          }
         }
       }
     },
@@ -6480,6 +7976,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cartella vuota"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Папка пуста"
           }
         }
       }
@@ -6509,6 +8011,12 @@
             "state" : "translated",
             "value" : "Cartelle"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Папки"
+          }
         }
       }
     },
@@ -6537,6 +8045,12 @@
             "state" : "translated",
             "value" : "Autenticazione a due fattori"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Двухфакторная аутентификация"
+          }
         }
       }
     },
@@ -6564,6 +8078,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dello stesso artista"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Того же исполнителя"
           }
         }
       }
@@ -6594,6 +8114,12 @@
             "state" : "translated",
             "value" : "Durata"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Длительность"
+          }
         }
       }
     },
@@ -6622,6 +8148,12 @@
             "state" : "translated",
             "value" : "Durata personalizzata"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Своя длительность"
+          }
         }
       }
     },
@@ -6649,6 +8181,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Risparmio dati"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Экономия трафика"
           }
         }
       }
@@ -6679,6 +8217,12 @@
             "state" : "translated",
             "value" : "Ascolto"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прослушивание"
+          }
         }
       }
     },
@@ -6706,6 +8250,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ascoltato di recente"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Недавно прослушано"
           }
         }
       }
@@ -6736,6 +8286,12 @@
             "state" : "translated",
             "value" : "Ascolta"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Слушать"
+          }
         }
       }
     },
@@ -6764,6 +8320,12 @@
             "state" : "translated",
             "value" : "Ascolta su"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Слушать на"
+          }
         }
       }
     },
@@ -6791,6 +8353,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ascolta su…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Слушать на…"
           }
         }
       }
@@ -6821,6 +8389,12 @@
             "state" : "translated",
             "value" : "Ascolti"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прослушивания"
+          }
         }
       }
     },
@@ -6850,6 +8424,12 @@
             "state" : "translated",
             "value" : "Cancella"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Очистить"
+          }
         }
       }
     },
@@ -6877,6 +8457,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cancella le copertine"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить обложки"
           }
         }
       }
@@ -6907,6 +8493,12 @@
             "state" : "translated",
             "value" : "Posizione"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Расположение"
+          }
         }
       }
     },
@@ -6934,6 +8526,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "In attesa dell'autorizzazione…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ожидание разрешения…"
           }
         }
       }
@@ -6964,6 +8562,12 @@
             "state" : "translated",
             "value" : "In riproduzione"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сейчас играет"
+          }
         }
       }
     },
@@ -6991,6 +8595,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Salva"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранить"
           }
         }
       }
@@ -7021,6 +8631,12 @@
             "state" : "translated",
             "value" : "Subito dopo"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Далее"
+          }
         }
       }
     },
@@ -7049,6 +8665,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fissato nella Home"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Закреплено на главной"
           }
         }
       }
@@ -7079,6 +8701,12 @@
             "state" : "translated",
             "value" : "Fissata nella Home"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Закреплён на главной"
+          }
         }
       }
     },
@@ -7106,6 +8734,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fissa nella Home"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Закрепить на главной"
           }
         }
       }
@@ -7136,6 +8770,12 @@
             "state" : "translated",
             "value" : "Errore del server (%lld)"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ошибка сервера (%lld)"
+          }
         }
       }
     },
@@ -7164,6 +8804,12 @@
             "state" : "translated",
             "value" : "Prova la demo"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Попробовать демо"
+          }
         }
       }
     },
@@ -7191,6 +8837,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Es. 192.168.1.20:3000 o musica.esempio.it"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Напр. 192.168.1.20:3000 или music.example.com"
           }
         }
       }
@@ -7221,6 +8873,12 @@
             "state" : "translated",
             "value" : "Preferito"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В избранном"
+          }
         }
       }
     },
@@ -7250,6 +8908,12 @@
             "state" : "translated",
             "value" : "File"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Файл"
+          }
         }
       }
     },
@@ -7277,6 +8941,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "File audio"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Аудиофайл"
           }
         }
       }
@@ -7306,6 +8976,12 @@
             "state" : "translated",
             "value" : "File originale, o FLAC se il formato non è supportato"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Исходный файл или FLAC, если формат не поддерживается"
+          }
         }
       }
     },
@@ -7333,6 +9009,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Coda"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Очередь"
           }
         }
       }
@@ -7363,6 +9045,12 @@
             "state" : "translated",
             "value" : "Fine del brano"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Конец трека"
+          }
         }
       }
     },
@@ -7392,6 +9080,12 @@
             "state" : "translated",
             "value" : "Formato"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Формат"
+          }
         }
       }
     },
@@ -7420,6 +9114,12 @@
             "state" : "translated",
             "value" : "Formato non supportato da questo telefono"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Устройство не поддерживает этот формат"
+          }
         }
       }
     },
@@ -7447,6 +9147,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mantiene le differenze volute tra i brani di un album"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохраняет задуманную разницу между треками альбома"
           }
         }
       }
@@ -7477,6 +9183,12 @@
             "state" : "translated",
             "value" : "Salva come playlist"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранить как плейлист"
+          }
         }
       }
     },
@@ -7504,6 +9216,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sinistra o destra: indietro o avanti di 10 secondi"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Влево или вправо: назад или вперёд на 10 секунд"
           }
         }
       }
@@ -7534,6 +9252,12 @@
             "state" : "translated",
             "value" : "Genere"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Жанр"
+          }
         }
       }
     },
@@ -7562,6 +9286,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "GENERE"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ЖАНР"
           }
         }
       }
@@ -7592,6 +9322,12 @@
             "state" : "translated",
             "value" : "generi"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "жанры"
+          }
         }
       }
     },
@@ -7621,6 +9357,12 @@
             "state" : "translated",
             "value" : "Generi"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Жанры"
+          }
         }
       }
     },
@@ -7648,6 +9390,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gratuito"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Бесплатно"
           }
         }
       }
@@ -7744,6 +9492,36 @@
               }
             }
           }
+        },
+        "ru" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Группа из %lld правил"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Группа из %lld правил"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Группа из %lld правила"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Группа из %lld правила"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -7771,6 +9549,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alta qualità"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Высокое качество"
           }
         }
       }
@@ -7800,6 +9584,12 @@
             "state" : "translated",
             "value" : "Alta risoluzione, oltre la qualità CD"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Высокое разрешение, выше качества CD"
+          }
         }
       }
     },
@@ -7828,6 +9618,12 @@
             "state" : "translated",
             "value" : "Cronologia"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "История"
+          }
         }
       }
     },
@@ -7855,6 +9651,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cronologia di ascolto"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "История прослушивания"
           }
         }
       }
@@ -7885,6 +9687,12 @@
             "state" : "translated",
             "value" : "Offline"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не в сети"
+          }
         }
       }
     },
@@ -7912,6 +9720,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Offline: nessun brano successivo è salvato sul telefono"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет сети: ни один из следующих треков не сохранён на устройстве"
           }
         }
       }
@@ -7941,6 +9755,12 @@
             "state" : "translated",
             "value" : "Offline: riproduzione interrotta"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет сети: воспроизведение остановлено"
+          }
         }
       }
     },
@@ -7969,6 +9789,12 @@
             "state" : "translated",
             "value" : "Offline: passaggio al prossimo brano già ascoltato"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет сети: переход к следующему уже прослушанному треку"
+          }
         }
       }
     },
@@ -7996,6 +9822,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Accedi con il tuo account per ritrovare la tua libreria."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Войдите в свой аккаунт, чтобы открыть медиатеку."
           }
         }
       }
@@ -8026,6 +9858,12 @@
             "state" : "translated",
             "value" : "%lld h fa"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld ч назад"
+          }
         }
       }
     },
@@ -8055,6 +9893,12 @@
             "state" : "translated",
             "value" : "%lld g fa"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld дн. назад"
+          }
         }
       }
     },
@@ -8083,6 +9927,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld min fa"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld мин назад"
           }
         }
       }
@@ -8161,6 +10011,36 @@
               }
             }
           }
+        },
+        "ru" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld месяца назад"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld месяцев назад"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld месяц назад"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld месяца назад"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -8189,6 +10069,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Indaco"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Индиго"
           }
         }
       }
@@ -8219,6 +10105,12 @@
             "state" : "translated",
             "value" : "Non disponibile in modalità demo"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Недоступно в демо-режиме"
+          }
         }
       }
     },
@@ -8248,6 +10140,12 @@
             "state" : "translated",
             "value" : "Info"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Инфо"
+          }
         }
       }
     },
@@ -8275,6 +10173,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ingrediente"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ингредиент"
           }
         }
       }
@@ -8305,6 +10209,12 @@
             "state" : "translated",
             "value" : "Ingredienti"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ингредиенты"
+          }
         }
       }
     },
@@ -8333,6 +10243,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Non trovato"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не найдено"
           }
         }
       }
@@ -8363,6 +10279,12 @@
             "state" : "translated",
             "value" : "Ospite"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Гость"
+          }
         }
       }
     },
@@ -8392,6 +10314,12 @@
             "state" : "translated",
             "value" : "Mi piace"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нравится"
+          }
         }
       }
     },
@@ -8419,6 +10347,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Token utente"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Токен пользователя"
           }
         }
       }
@@ -8448,6 +10382,12 @@
             "state" : "translated",
             "value" : "fino a %@"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "до %@"
+          }
         }
       }
     },
@@ -8476,6 +10416,12 @@
             "state" : "translated",
             "value" : "La musica parte dal server verso il dispositivo scelto; l'Apple TV diventa il telecomando."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Музыка идёт с сервера на выбранное устройство, а Apple TV становится пультом."
+          }
         }
       }
     },
@@ -8503,6 +10449,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La musica si ferma dolcemente all'ora scelta."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Музыка плавно остановится в выбранное время."
           }
         }
       }
@@ -8533,6 +10485,12 @@
             "state" : "translated",
             "value" : "Etichetta: %@"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Лейбл: %@"
+          }
         }
       }
     },
@@ -8560,6 +10518,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Avvia il timer"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запустить таймер"
           }
         }
       }
@@ -8589,6 +10553,12 @@
             "state" : "translated",
             "value" : "Avvia il mix"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Включить микс"
+          }
         }
       }
     },
@@ -8616,6 +10586,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Avvia una scansione dall'interfaccia web del server."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запустите сканирование в веб-интерфейсе сервера."
           }
         }
       }
@@ -8646,6 +10622,12 @@
             "state" : "translated",
             "value" : "Last.fm collegato: %@"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last.fm подключён: %@"
+          }
         }
       }
     },
@@ -8673,6 +10655,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Il codice cambia ogni 30 secondi"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Код меняется каждые 30 секунд"
           }
         }
       }
@@ -8703,6 +10691,12 @@
             "state" : "translated",
             "value" : "Il codice si crea in Impostazioni › App mobili, nell'interfaccia web."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Код создаётся в веб-интерфейсе: Настройки › Мобильные приложения."
+          }
         }
       }
     },
@@ -8730,6 +10724,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Il codice si trova nell'app in cui hai aggiunto RustMusic: Google Authenticator, Aegis, 2FAS…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Код находится в приложении, куда вы добавили RustMusic: Google Authenticator, Aegis, 2FAS…"
           }
         }
       }
@@ -8759,6 +10759,12 @@
             "state" : "translated",
             "value" : "Il mix e i suoi ingredienti verranno eliminati. Le playlist salvate da questo mix restano."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Микс и его ингредиенты будут удалены. Плейлисты, сохранённые из него, останутся."
+          }
         }
       }
     },
@@ -8786,6 +10792,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Il server ha rifiutato questo brano"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сервер отклонил этот трек"
           }
         }
       }
@@ -8815,6 +10827,12 @@
             "state" : "translated",
             "value" : "Il server deve essere sulla stessa rete dell'Apple TV"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сервер должен быть в одной сети с Apple TV"
+          }
         }
       }
     },
@@ -8843,6 +10861,12 @@
             "state" : "translated",
             "value" : "Il server non ha aperto una sessione per l'app"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сервер не открыл сеанс для приложения"
+          }
         }
       }
     },
@@ -8870,6 +10894,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Il volume originale di ogni file"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Исходная громкость каждого файла"
           }
         }
       }
@@ -8900,6 +10930,12 @@
             "state" : "translated",
             "value" : "Riproduci"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Воспроизвести"
+          }
         }
       }
     },
@@ -8927,6 +10963,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Riproduzione casuale"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Слушать вперемешку"
           }
         }
       }
@@ -8956,6 +10998,12 @@
             "state" : "translated",
             "value" : "Impossibile riprodurre"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удаётся воспроизвести"
+          }
         }
       }
     },
@@ -8983,6 +11031,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impossibile riprodurre: riproduzione interrotta"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удаётся воспроизвести: остановлено"
           }
         }
       }
@@ -9013,6 +11067,12 @@
             "state" : "translated",
             "value" : "Riproduzione su %@"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Воспроизведение на %@"
+          }
         }
       }
     },
@@ -9040,6 +11100,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Riproduzione su questa Apple TV"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Воспроизведение на этой Apple TV"
           }
         }
       }
@@ -9069,6 +11135,12 @@
             "state" : "translated",
             "value" : "I dispositivi di casa sono riservati agli amministratori del server."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Домашние устройства доступны только администраторам сервера."
+          }
         }
       }
     },
@@ -9096,6 +11168,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le due password non coincidono."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пароли не совпадают."
           }
         }
       }
@@ -9125,6 +11203,12 @@
             "state" : "translated",
             "value" : "I brani ascoltati restano sull'Apple TV: riascolto senza download. tvOS può svuotare questa cache se manca spazio."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прослушанные треки остаются на Apple TV: их можно слушать снова без загрузки. tvOS может очистить этот кэш, если не хватает места."
+          }
         }
       }
     },
@@ -9152,6 +11236,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "I brani verranno scaricati di nuovo al prossimo ascolto."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "При следующем прослушивании треки загрузятся заново."
           }
         }
       }
@@ -9181,6 +11271,12 @@
             "state" : "translated",
             "value" : "I più ascoltati"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Самые прослушиваемые"
+          }
         }
       }
     },
@@ -9208,6 +11304,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "I brani devono seguire"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Треки должны подходить под"
           }
         }
       }
@@ -9237,6 +11339,12 @@
             "state" : "translated",
             "value" : "Riproduci dopo"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Играть далее"
+          }
         }
       }
     },
@@ -9264,6 +11372,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ListenBrainz collegato"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ListenBrainz подключён"
           }
         }
       }
@@ -9293,6 +11407,12 @@
             "state" : "translated",
             "value" : "In riproduzione subito dopo il brano attuale"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Будет играть сразу после текущего трека"
+          }
         }
       }
     },
@@ -9320,6 +11440,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La mia libreria"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Моя медиатека"
           }
         }
       }
@@ -9349,6 +11475,12 @@
             "state" : "translated",
             "value" : "Tieni premuto il clickpad su un brano, poi scegli «Mi piace» per ritrovarlo qui."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удерживайте центральную кнопку на треке и выберите «Добавить в любимые», чтобы он появился здесь."
+          }
         }
       }
     },
@@ -9376,6 +11508,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nascondi"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скрыть"
           }
         }
       }
@@ -9406,6 +11544,12 @@
             "state" : "translated",
             "value" : "RISULTATO MIGLIORE · ALBUM"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ЛУЧШИЙ РЕЗУЛЬТАТ · АЛЬБОМ"
+          }
         }
       }
     },
@@ -9434,6 +11578,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "RISULTATO MIGLIORE · ARTISTA"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ЛУЧШИЙ РЕЗУЛЬТАТ · ИСПОЛНИТЕЛЬ"
           }
         }
       }
@@ -9464,6 +11614,12 @@
             "state" : "translated",
             "value" : "RISULTATO MIGLIORE · BRANO"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ЛУЧШИЙ РЕЗУЛЬТАТ · ТРЕК"
+          }
         }
       }
     },
@@ -9491,6 +11647,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Timer di spegnimento"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Таймер сна"
           }
         }
       }
@@ -9520,6 +11682,12 @@
             "state" : "translated",
             "value" : "Timer: fine del brano"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Таймер сна: до конца трека"
+          }
         }
       }
     },
@@ -9547,6 +11715,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Timer disattivato"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Таймер сна выключен"
           }
         }
       }
@@ -9577,6 +11751,12 @@
             "state" : "translated",
             "value" : "Mix"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Миксы"
+          }
         }
       }
     },
@@ -9605,6 +11785,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mix · decennio"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Микс · десятилетие"
           }
         }
       }
@@ -9635,6 +11821,12 @@
             "state" : "translated",
             "value" : "Mix · genere"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Микс · жанр"
+          }
         }
       }
     },
@@ -9663,6 +11855,12 @@
             "state" : "translated",
             "value" : "Mix «%@» creato"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Микс «%@» создан"
+          }
         }
       }
     },
@@ -9690,6 +11888,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mix del giorno"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Микс дня"
           }
         }
       }
@@ -9720,6 +11924,12 @@
             "state" : "translated",
             "value" : "MIX DEL GIORNO"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "МИКС ДНЯ"
+          }
         }
       }
     },
@@ -9747,6 +11957,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mix del giorno, generi, decenni"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Миксы дня, жанры, десятилетия"
           }
         }
       }
@@ -9776,6 +11992,12 @@
             "state" : "translated",
             "value" : "Mix modificato"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Микс изменён"
+          }
         }
       }
     },
@@ -9803,6 +12025,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mix per te"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Миксы для вас"
           }
         }
       }
@@ -9833,6 +12061,12 @@
             "state" : "translated",
             "value" : "Mix rifiutato"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Микс отклонён"
+          }
         }
       }
     },
@@ -9861,6 +12095,12 @@
             "state" : "translated",
             "value" : "Mix eliminato"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Микс удалён"
+          }
         }
       }
     },
@@ -9888,6 +12128,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mix vuoto"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Микс пуст"
           }
         }
       }
@@ -9924,6 +12170,12 @@
             "state" : "translated",
             "value" : "Mix"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Микс"
+          }
         }
       }
     },
@@ -9952,6 +12204,12 @@
             "state" : "translated",
             "value" : "Modifica"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изменить"
+          }
         }
       }
     },
@@ -9979,6 +12237,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Modifica il mix"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изменить микс"
           }
         }
       }
@@ -10009,6 +12273,12 @@
             "state" : "translated",
             "value" : "Meno"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Меньше"
+          }
         }
       }
     },
@@ -10037,6 +12307,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sposta su"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переместить выше"
           }
         }
       }
@@ -10067,6 +12343,12 @@
             "state" : "translated",
             "value" : "Brano"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Трек"
+          }
         }
       }
     },
@@ -10095,6 +12377,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Brano · %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Трек · %@"
           }
         }
       }
@@ -10125,6 +12413,12 @@
             "state" : "translated",
             "value" : "Brani"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Треки"
+          }
         }
       }
     },
@@ -10152,6 +12446,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Password"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пароль"
           }
         }
       }
@@ -10181,6 +12481,12 @@
             "state" : "translated",
             "value" : "Password attuale"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Текущий пароль"
+          }
         }
       }
     },
@@ -10208,6 +12514,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Password modificata"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пароль изменён"
           }
         }
       }
@@ -10238,6 +12550,12 @@
             "state" : "translated",
             "value" : "Musica"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Музыка"
+          }
         }
       }
     },
@@ -10266,6 +12584,12 @@
             "state" : "translated",
             "value" : "Navigazione nelle cartelle"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Просмотр по папкам"
+          }
         }
       }
     },
@@ -10293,6 +12617,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Non ripetere"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не повторять"
           }
         }
       }
@@ -10323,6 +12653,12 @@
             "state" : "translated",
             "value" : "Nome"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Имя"
+          }
         }
       }
     },
@@ -10351,6 +12687,12 @@
             "state" : "translated",
             "value" : "Nome utente o e-mail"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Имя пользователя или эл. почта"
+          }
         }
       }
     },
@@ -10378,6 +12720,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nome del mix"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Название микса"
           }
         }
       }
@@ -10408,6 +12756,12 @@
             "state" : "translated",
             "value" : "Numero di album"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Число альбомов"
+          }
         }
       }
     },
@@ -10435,6 +12789,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Numero di giorni"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Число дней"
           }
         }
       }
@@ -10465,6 +12825,12 @@
             "state" : "translated",
             "value" : "Numero di brani"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Число треков"
+          }
         }
       }
     },
@@ -10492,6 +12858,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Non collegato · autorizzazione sul sito di Last.fm"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не подключён · авторизация на сайте Last.fm"
           }
         }
       }
@@ -10521,6 +12893,12 @@
             "state" : "translated",
             "value" : "Non collegato · token del tuo account ListenBrainz"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не подключён · нужен токен ListenBrainz"
+          }
         }
       }
     },
@@ -10548,6 +12926,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Normalizza il volume"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выравнивать громкость"
           }
         }
       }
@@ -10578,6 +12962,12 @@
             "state" : "translated",
             "value" : "Voto"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оценка"
+          }
         }
       }
     },
@@ -10606,6 +12996,12 @@
             "state" : "translated",
             "value" : "Nuovo mix"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новый микс"
+          }
         }
       }
     },
@@ -10633,6 +13029,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nuova password"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новый пароль"
           }
         }
       }
@@ -10663,6 +13065,12 @@
             "state" : "translated",
             "value" : "Nuova estrazione"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новая подборка"
+          }
         }
       }
     },
@@ -10691,6 +13099,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nuova estrazione per «%@»"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новая подборка для «%@»"
           }
         }
       }
@@ -10721,6 +13135,12 @@
             "state" : "translated",
             "value" : "Nuove estrazioni"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новые подборки"
+          }
         }
       }
     },
@@ -10748,6 +13168,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Open source"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открытый код"
           }
         }
       }
@@ -10778,6 +13204,12 @@
             "state" : "translated",
             "value" : "Arancione"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оранжевый"
+          }
         }
       }
     },
@@ -10807,6 +13239,12 @@
             "state" : "translated",
             "value" : "Ordine"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Порядок"
+          }
         }
       }
     },
@@ -10834,6 +13272,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "o"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "или"
           }
         }
       }
@@ -10864,6 +13308,12 @@
             "state" : "translated",
             "value" : "DOVE TROVO IL CODICE?"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ГДЕ ВЗЯТЬ КОД?"
+          }
         }
       }
     },
@@ -10892,6 +13342,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "DIMENTICATI"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ЗАБЫТОЕ"
           }
         }
       }
@@ -10922,6 +13378,12 @@
             "state" : "translated",
             "value" : "Sì"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Да"
+          }
         }
       }
     },
@@ -10950,6 +13412,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ops"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ой"
           }
         }
       }
@@ -10980,6 +13448,12 @@
             "state" : "translated",
             "value" : "Apri l'interfaccia web del tuo server"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Откройте веб-интерфейс вашего сервера"
+          }
         }
       }
     },
@@ -11007,6 +13481,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apri"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть"
           }
         }
       }
@@ -11037,6 +13517,12 @@
             "state" : "translated",
             "value" : "Per album"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "По альбомам"
+          }
         }
       }
     },
@@ -11065,6 +13551,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Per genere"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "По жанрам"
           }
         }
       }
@@ -11095,6 +13587,12 @@
             "state" : "translated",
             "value" : "Per brano"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "По трекам"
+          }
         }
       }
     },
@@ -11123,6 +13621,12 @@
             "state" : "translated",
             "value" : "Sfoglia per genere"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обзор по жанрам"
+          }
         }
       }
     },
@@ -11150,6 +13654,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Testo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Текст"
           }
         }
       }
@@ -11180,6 +13690,12 @@
             "state" : "translated",
             "value" : "Partecipazioni"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Участие"
+          }
         }
       }
     },
@@ -11207,6 +13723,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Brani insufficienti"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Недостаточно треков"
           }
         }
       }
@@ -11236,6 +13758,12 @@
             "state" : "translated",
             "value" : "Brani insufficienti per questo mix."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для этого микса недостаточно треков."
+          }
         }
       }
     },
@@ -11263,6 +13791,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nessun testo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нет текста"
           }
         }
       }
@@ -11293,6 +13827,12 @@
             "state" : "translated",
             "value" : "Non disponibile durante l'ascolto su %@"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Недоступно, пока музыка играет на %@"
+          }
         }
       }
     },
@@ -11321,6 +13861,12 @@
             "state" : "translated",
             "value" : "Non disponibile durante l'ascolto su un dispositivo di rete"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Недоступно, пока музыка играет на сетевом устройстве"
+          }
         }
       }
     },
@@ -11348,6 +13894,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Non hai ancora un server? Scopri l'app con una libreria demo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ещё нет сервера? Познакомьтесь с приложением на демонстрационной медиатеке."
           }
         }
       }
@@ -11378,6 +13930,12 @@
             "state" : "translated",
             "value" : "Pausa"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пауза"
+          }
         }
       }
     },
@@ -11406,6 +13964,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Personalizzato"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Свой вариант"
           }
         }
       }
@@ -11436,6 +14000,12 @@
             "state" : "translated",
             "value" : "Traccia"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Номер трека"
+          }
         }
       }
     },
@@ -11465,6 +14035,12 @@
             "state" : "translated",
             "value" : "Playlist"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Плейлист"
+          }
         }
       }
     },
@@ -11492,6 +14068,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Playlist intelligente"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Умный плейлист"
           }
         }
       }
@@ -11521,6 +14103,12 @@
             "state" : "translated",
             "value" : "Playlist non creata"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Плейлист не создан"
+          }
         }
       }
     },
@@ -11549,6 +14137,12 @@
             "state" : "translated",
             "value" : "Playlist vuota"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Плейлист пуст"
+          }
         }
       }
     },
@@ -11576,6 +14170,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Playlist"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Плейлисты"
           }
         }
       }
@@ -11606,6 +14206,12 @@
             "state" : "translated",
             "value" : "Più"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Больше"
+          }
         }
       }
     },
@@ -11633,6 +14239,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Altre azioni"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Другие действия"
           }
         }
       }
@@ -11663,6 +14275,12 @@
             "state" : "translated",
             "value" : "Più ascoltati"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Самые прослушиваемые"
+          }
         }
       }
     },
@@ -11690,6 +14308,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Copertina"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обложка"
           }
         }
       }
@@ -11720,6 +14344,12 @@
             "state" : "translated",
             "value" : "Copertina di %@"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обложка: %@"
+          }
         }
       }
     },
@@ -11749,6 +14379,12 @@
             "state" : "translated",
             "value" : "Copertine"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обложки"
+          }
         }
       }
     },
@@ -11776,6 +14412,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Copertine eliminate"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обложки удалены"
           }
         }
       }
@@ -11806,6 +14448,12 @@
             "state" : "translated",
             "value" : "Informativa sulla privacy"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Политика конфиденциальности"
+          }
         }
       }
     },
@@ -11834,6 +14482,12 @@
             "state" : "translated",
             "value" : "Posizione nel brano"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Позиция в треке"
+          }
         }
       }
     },
@@ -11861,6 +14515,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Per un HomePod o delle cuffie Bluetooth, scegli l'uscita dell'Apple TV nel suo Centro di Controllo (tieni premuto il tasto TV)."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для HomePod или Bluetooth-наушников выберите аудиовыход Apple TV в её Пункте управления (удерживайте кнопку TV)."
           }
         }
       }
@@ -11891,6 +14551,12 @@
             "state" : "translated",
             "value" : "Per te"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для вас"
+          }
         }
       }
     },
@@ -11919,6 +14585,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Precedente"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Предыдущий трек"
           }
         }
       }
@@ -11949,6 +14621,12 @@
             "state" : "translated",
             "value" : "Profilo"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Профиль"
+          }
         }
       }
     },
@@ -11977,6 +14655,12 @@
             "state" : "translated",
             "value" : "Profilo attivo"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Текущий профиль"
+          }
         }
       }
     },
@@ -12004,6 +14688,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Profilo di ascolto"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Профиль прослушивания"
           }
         }
       }
@@ -12034,6 +14724,12 @@
             "state" : "translated",
             "value" : "Qualità"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Качество"
+          }
         }
       }
     },
@@ -12061,6 +14757,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Qualità di ascolto"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Качество звука"
           }
         }
       }
@@ -12091,6 +14793,12 @@
             "state" : "translated",
             "value" : "QUALITÀ STUDIO"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "СТУДИЯ"
+          }
         }
       }
     },
@@ -12118,6 +14826,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Qualità studio, 24 bit e oltre"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Студийное качество, 24 бита и выше"
           }
         }
       }
@@ -12148,6 +14862,12 @@
             "state" : "translated",
             "value" : "Chi ascolta?"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Кто слушает?"
+          }
         }
       }
     },
@@ -12175,6 +14895,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Scorciatoia nascosta · Impostazioni › Aspetto per mostrarla di nuovo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ярлык скрыт · вернуть его можно в Настройки › Оформление"
           }
         }
       }
@@ -12204,6 +14930,12 @@
             "state" : "translated",
             "value" : "Scorciatoie"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ярлыки"
+          }
         }
       }
     },
@@ -12231,6 +14963,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Scorciatoie della Home"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ярлыки на главной"
           }
         }
       }
@@ -12261,6 +14999,12 @@
             "state" : "translated",
             "value" : "Ricerca"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поиск"
+          }
         }
       }
     },
@@ -12288,6 +15032,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ricerca dei dispositivi…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поиск устройств…"
           }
         }
       }
@@ -12317,6 +15067,12 @@
             "state" : "translated",
             "value" : "Ricerca impossibile"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось выполнить поиск"
+          }
         }
       }
     },
@@ -12344,6 +15100,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ricerca…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поиск…"
           }
         }
       }
@@ -12374,6 +15136,12 @@
             "state" : "translated",
             "value" : "Cerca"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поиск"
+          }
         }
       }
     },
@@ -12401,6 +15169,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ricerche recenti"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Недавние запросы"
           }
         }
       }
@@ -12431,6 +15205,12 @@
             "state" : "translated",
             "value" : "Indietro di 10 secondi"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Назад на 10 секунд"
+          }
         }
       }
     },
@@ -12460,6 +15240,12 @@
             "state" : "translated",
             "value" : "Riscoprire"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть заново"
+          }
         }
       }
     },
@@ -12487,6 +15273,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Riduci"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Свернуть"
           }
         }
       }
@@ -12516,6 +15308,12 @@
             "state" : "translated",
             "value" : "Riprova"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторить"
+          }
         }
       }
     },
@@ -12543,6 +15341,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Impostazioni"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Настройки"
           }
         }
       }
@@ -12573,6 +15377,12 @@
             "state" : "translated",
             "value" : "Collegato · %@"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подключён · %@"
+          }
         }
       }
     },
@@ -12600,6 +15410,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Collega"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подключить"
           }
         }
       }
@@ -12629,6 +15445,12 @@
             "state" : "translated",
             "value" : "Collega ListenBrainz"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подключить ListenBrainz"
+          }
         }
       }
     },
@@ -12656,6 +15478,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rinnovato ogni giorno"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обновляется каждый день"
           }
         }
       }
@@ -12685,6 +15513,12 @@
             "state" : "translated",
             "value" : "Rinnovati ogni giorno"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обновляются каждый день"
+          }
         }
       }
     },
@@ -12713,6 +15547,12 @@
             "state" : "translated",
             "value" : "Ripeti"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторять"
+          }
         }
       }
     },
@@ -12740,6 +15580,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ripeti il brano"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторять трек"
           }
         }
       }
@@ -12770,6 +15616,12 @@
             "state" : "translated",
             "value" : "Risposta HTTP %lld"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ответ HTTP %lld"
+          }
         }
       }
     },
@@ -12798,6 +15650,12 @@
             "state" : "translated",
             "value" : "Risposta inattesa"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Неожиданный ответ"
+          }
         }
       }
     },
@@ -12825,6 +15683,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Risposta inattesa dal server"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Неожиданный ответ сервера"
           }
         }
       }
@@ -12855,6 +15719,12 @@
             "state" : "translated",
             "value" : "Risposta vuota"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пустой ответ"
+          }
         }
       }
     },
@@ -12883,6 +15753,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Riprendi"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продолжить"
           }
         }
       }
@@ -12913,6 +15789,12 @@
             "state" : "translated",
             "value" : "Riprendi l'ascolto"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продолжить прослушивание"
+          }
         }
       }
     },
@@ -12941,6 +15823,12 @@
             "state" : "translated",
             "value" : "Ripresa, scorciatoie, novità"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продолжение, ярлыки, новинки"
+          }
         }
       }
     },
@@ -12968,6 +15856,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Richiesta rifiutata"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Запрос отклонён"
           }
         }
       }
@@ -12998,6 +15892,12 @@
             "state" : "translated",
             "value" : "Risoluzione"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разрешение"
+          }
         }
       }
     },
@@ -13026,6 +15926,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rimosso dalla Home"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Убрано с главной"
           }
         }
       }
@@ -13056,6 +15962,12 @@
             "state" : "translated",
             "value" : "Rimossa dalla Home"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Убран с главной"
+          }
         }
       }
     },
@@ -13085,6 +15997,12 @@
             "state" : "translated",
             "value" : "Rimuovi"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Убрать"
+          }
         }
       }
     },
@@ -13112,6 +16030,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rimuovere questo dispositivo?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить это устройство?"
           }
         }
       }
@@ -13141,6 +16065,12 @@
             "state" : "translated",
             "value" : "Rimuovi dalla Home"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Убрать с главной"
+          }
         }
       }
     },
@@ -13168,6 +16098,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rimuovi dalla cronologia"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить из истории"
           }
         }
       }
@@ -13197,6 +16133,12 @@
             "state" : "translated",
             "value" : "Rimuovi dalla coda"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Убрать из очереди"
+          }
         }
       }
     },
@@ -13224,6 +16166,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rimuovi dai preferiti"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Убрать из избранного"
           }
         }
       }
@@ -13253,6 +16201,12 @@
             "state" : "translated",
             "value" : "Rimuovi dai brani preferiti"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Убрать из любимых треков"
+          }
         }
       }
     },
@@ -13281,6 +16235,12 @@
             "state" : "translated",
             "value" : "Rimuovi l'ingrediente"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить ингредиент"
+          }
         }
       }
     },
@@ -13308,6 +16268,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Niente dopo questo brano."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "После этого трека ничего нет."
           }
         }
       }
@@ -13338,6 +16304,12 @@
             "state" : "translated",
             "value" : "Nessuna corrispondenza per «%@»."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "По запросу «%@» ничего нет."
+          }
         }
       }
     },
@@ -13367,6 +16339,12 @@
             "state" : "translated",
             "value" : "Rosa"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Розовый"
+          }
         }
       }
     },
@@ -13395,6 +16373,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rosso"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Красный"
           }
         }
       }
@@ -13431,6 +16415,12 @@
             "state" : "translated",
             "value" : "Album"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Альбом"
+          }
         }
       }
     },
@@ -13465,6 +16455,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Artista dell'album"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Исполнитель альбома"
           }
         }
       }
@@ -13501,6 +16497,12 @@
             "state" : "translated",
             "value" : "Artista"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Исполнитель"
+          }
         }
       }
     },
@@ -13535,6 +16537,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Formato"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Формат"
           }
         }
       }
@@ -13571,6 +16579,12 @@
             "state" : "translated",
             "value" : "Bitrate"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Битрейт"
+          }
         }
       }
     },
@@ -13605,6 +16619,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bit"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Биты"
           }
         }
       }
@@ -13641,6 +16661,12 @@
             "state" : "translated",
             "value" : "Canali"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Каналы"
+          }
         }
       }
     },
@@ -13675,6 +16701,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Data di aggiunta"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Дата добавления"
           }
         }
       }
@@ -13711,6 +16743,12 @@
             "state" : "translated",
             "value" : "Numero disco"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Номер диска"
+          }
         }
       }
     },
@@ -13745,6 +16783,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Durata (s)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Длительность (с)"
           }
         }
       }
@@ -13781,6 +16825,12 @@
             "state" : "translated",
             "value" : "Estensione"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Расширение"
+          }
         }
       }
     },
@@ -13815,6 +16865,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Preferito"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Избранное"
           }
         }
       }
@@ -13851,6 +16907,12 @@
             "state" : "translated",
             "value" : "Dimensione"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Размер"
+          }
         }
       }
     },
@@ -13885,6 +16947,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nome file"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Имя файла"
           }
         }
       }
@@ -13921,6 +16989,12 @@
             "state" : "translated",
             "value" : "Genere"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Жанр"
+          }
         }
       }
     },
@@ -13955,6 +17029,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "File presente"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Файл на месте"
           }
         }
       }
@@ -13991,6 +17071,12 @@
             "state" : "translated",
             "value" : "Ultimo ascolto"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Последнее прослушивание"
+          }
         }
       }
     },
@@ -14025,6 +17111,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Percorso"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Путь"
           }
         }
       }
@@ -14061,6 +17153,12 @@
             "state" : "translated",
             "value" : "Ascolti"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прослушивания"
+          }
         }
       }
     },
@@ -14095,6 +17193,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Valutazione"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оценка"
           }
         }
       }
@@ -14131,6 +17235,12 @@
             "state" : "translated",
             "value" : "Frequenza"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Частота"
+          }
         }
       }
     },
@@ -14165,6 +17275,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Titolo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Название"
           }
         }
       }
@@ -14201,6 +17317,12 @@
             "state" : "translated",
             "value" : "Numero traccia"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Номер трека"
+          }
         }
       }
     },
@@ -14235,6 +17357,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anno"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Год"
           }
         }
       }
@@ -14271,6 +17399,12 @@
             "state" : "translated",
             "value" : "dopo il"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "после"
+          }
         }
       }
     },
@@ -14305,6 +17439,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "prima del"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "до"
           }
         }
       }
@@ -14341,6 +17481,12 @@
             "state" : "translated",
             "value" : "tra"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "между"
+          }
         }
       }
     },
@@ -14375,6 +17521,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "contiene"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "содержит"
           }
         }
       }
@@ -14411,6 +17563,12 @@
             "state" : "translated",
             "value" : "finisce con"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "заканчивается на"
+          }
         }
       }
     },
@@ -14445,6 +17603,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "uguale a"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "равно"
           }
         }
       }
@@ -14481,6 +17645,12 @@
             "state" : "translated",
             "value" : "maggiore di"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "больше"
+          }
         }
       }
     },
@@ -14515,6 +17685,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "almeno"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "не меньше"
           }
         }
       }
@@ -14551,6 +17727,12 @@
             "state" : "translated",
             "value" : "negli ultimi N giorni"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "за последние N дней"
+          }
         }
       }
     },
@@ -14585,6 +17767,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "tra i N più ascoltati"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "среди N самых прослушиваемых"
           }
         }
       }
@@ -14621,6 +17809,12 @@
             "state" : "translated",
             "value" : "è"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "совпадает с"
+          }
         }
       }
     },
@@ -14655,6 +17849,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "è vuoto"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "пусто"
           }
         }
       }
@@ -14691,6 +17891,12 @@
             "state" : "translated",
             "value" : "è falso"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "нет"
+          }
         }
       }
     },
@@ -14725,6 +17931,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "non è"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "не совпадает с"
           }
         }
       }
@@ -14761,6 +17973,12 @@
             "state" : "translated",
             "value" : "non è vuoto"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "не пусто"
+          }
         }
       }
     },
@@ -14795,6 +18013,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "è vero"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "да"
           }
         }
       }
@@ -14831,6 +18055,12 @@
             "state" : "translated",
             "value" : "minore di"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "меньше"
+          }
         }
       }
     },
@@ -14865,6 +18095,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "al massimo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "не больше"
           }
         }
       }
@@ -14901,6 +18137,12 @@
             "state" : "translated",
             "value" : "diverso da"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "не равно"
+          }
         }
       }
     },
@@ -14935,6 +18177,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "non contiene"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "не содержит"
           }
         }
       }
@@ -14971,6 +18219,12 @@
             "state" : "translated",
             "value" : "non negli ultimi N giorni"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "не за последние N дней"
+          }
         }
       }
     },
@@ -15006,6 +18260,12 @@
             "state" : "translated",
             "value" : "inizia con"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "начинается с"
+          }
         }
       }
     },
@@ -15033,6 +18293,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "RustMusic non raccoglie alcun dato: l'app comunica solo con il tuo server. Scansiona questo codice con il telefono per leggere l'informativa sulla privacy."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RustMusic не собирает никаких данных: приложение общается только с вашим сервером. Отсканируйте этот код телефоном, чтобы прочитать политику конфиденциальности."
           }
         }
       }
@@ -15062,6 +18328,12 @@
             "state" : "translated",
             "value" : "RustMusic per Apple TV %@"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RustMusic для Apple TV %@"
+          }
         }
       }
     },
@@ -15090,6 +18362,12 @@
             "state" : "translated",
             "value" : "Inserisci il codice di 6 cifre mostrato dalla tua app di autenticazione."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите 6-значный код из приложения-аутентификатора."
+          }
         }
       }
     },
@@ -15117,6 +18395,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Inserisci il codice di 10 caratteri creato nell'interfaccia web del tuo server."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите 10-значный код, созданный в веб-интерфейсе вашего сервера."
           }
         }
       }
@@ -15147,6 +18431,12 @@
             "state" : "translated",
             "value" : "Senza password"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Без пароля"
+          }
         }
       }
     },
@@ -15176,6 +18466,12 @@
             "state" : "translated",
             "value" : "Senza password: abbina l'Apple TV con un codice creato in Impostazioni › App mobili."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Без пароля: подключите Apple TV кодом из раздела Настройки › Мобильные приложения."
+          }
         }
       }
     },
@@ -15204,6 +18500,12 @@
             "state" : "translated",
             "value" : "Senza perdita"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Без потерь"
+          }
         }
       }
     },
@@ -15231,6 +18533,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Senza perdita, qualità CD"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Без потерь, качество CD"
           }
         }
       }
@@ -15261,6 +18569,12 @@
             "state" : "translated",
             "value" : "Verde acqua"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Бирюзовый"
+          }
         }
       }
     },
@@ -15290,6 +18604,12 @@
             "state" : "translated",
             "value" : "scansione %@"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "сканирование %@"
+          }
         }
       }
     },
@@ -15317,6 +18637,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Scansiona questo codice con il telefono e autorizza RustMusic nella pagina di Last.fm: il collegamento avviene da solo."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отсканируйте этот код телефоном и разрешите доступ для RustMusic на странице Last.fm: подключение произойдёт само."
           }
         }
       }
@@ -15346,6 +18672,12 @@
             "state" : "translated",
             "value" : "Accedi"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Войти"
+          }
         }
       }
     },
@@ -15373,6 +18705,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Esci"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выйти"
           }
         }
       }
@@ -15402,6 +18740,12 @@
             "state" : "translated",
             "value" : "Uscire?"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выйти?"
+          }
         }
       }
     },
@@ -15429,6 +18773,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sezione della libreria"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Раздел медиатеки"
           }
         }
       }
@@ -15458,6 +18808,12 @@
             "state" : "translated",
             "value" : "Sicurezza"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Безопасность"
+          }
         }
       }
     },
@@ -15485,6 +18841,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Server"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сервер"
           }
         }
       }
@@ -15514,6 +18876,12 @@
             "state" : "translated",
             "value" : "Server non raggiungibile"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сервер недоступен"
+          }
         }
       }
     },
@@ -15541,6 +18909,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Server non raggiungibile. Controlla la connessione."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сервер недоступен. Проверьте подключение."
           }
         }
       }
@@ -15570,6 +18944,12 @@
             "state" : "translated",
             "value" : "Server occupato, riprova tra un attimo"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сервер занят, повторите попытку чуть позже"
+          }
         }
       }
     },
@@ -15597,6 +18977,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sessione scaduta, accedi di nuovo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сеанс истёк, войдите снова"
           }
         }
       }
@@ -15627,6 +19013,12 @@
             "state" : "translated",
             "value" : "Singoli ed EP"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Синглы и EP"
+          }
         }
       }
     },
@@ -15655,6 +19047,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Scuro"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тёмная"
           }
         }
       }
@@ -15685,6 +19083,12 @@
             "state" : "translated",
             "value" : "Suono"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Звук"
+          }
         }
       }
     },
@@ -15713,6 +19117,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Uscito nel %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вышел в %@ году"
           }
         }
       }
@@ -15743,6 +19153,12 @@
             "state" : "translated",
             "value" : "Uscito il %@"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вышел %@"
+          }
         }
       }
     },
@@ -15770,6 +19186,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Statistiche non disponibili"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Статистика недоступна"
           }
         }
       }
@@ -15799,6 +19221,12 @@
             "state" : "translated",
             "value" : "Stereo"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Стерео"
+          }
         }
       }
     },
@@ -15826,6 +19254,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Archiviazione"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Хранилище"
           }
         }
       }
@@ -15856,6 +19290,12 @@
             "state" : "translated",
             "value" : "Successivo"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Следующий трек"
+          }
         }
       }
     },
@@ -15883,6 +19323,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cronologia ascolti"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скробблинг"
           }
         }
       }
@@ -15912,6 +19358,12 @@
             "state" : "translated",
             "value" : "Cronologia ascolti non disponibile"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скробблинг недоступен"
+          }
         }
       }
     },
@@ -15939,6 +19391,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Eliminazione rifiutata"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удаление отклонено"
           }
         }
       }
@@ -15968,6 +19426,12 @@
             "state" : "translated",
             "value" : "Elimina"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить"
+          }
         }
       }
     },
@@ -15996,6 +19460,12 @@
             "state" : "translated",
             "value" : "Eliminare «%@»?"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить «%@»?"
+          }
         }
       }
     },
@@ -16023,6 +19493,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Elimina il mix"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить микс"
           }
         }
       }
@@ -16053,6 +19529,12 @@
             "state" : "translated",
             "value" : "Su %@"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На %@"
+          }
         }
       }
     },
@@ -16081,6 +19563,12 @@
             "state" : "translated",
             "value" : "SU QUESTA RETE"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В ЭТОЙ СЕТИ"
+          }
         }
       }
     },
@@ -16108,6 +19596,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nella schermata iniziale, tieni premuto il clickpad su una scorciatoia per fissarla o nasconderla."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "На главной удерживайте центральную кнопку на ярлыке, чтобы закрепить или скрыть его."
           }
         }
       }
@@ -16138,6 +19632,12 @@
             "state" : "translated",
             "value" : "In rete"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В сети"
+          }
         }
       }
     },
@@ -16166,6 +19666,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sistema"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Системная"
           }
         }
       }
@@ -16196,6 +19702,12 @@
             "state" : "translated",
             "value" : "Dimensione"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Размер"
+          }
         }
       }
     },
@@ -16224,6 +19736,12 @@
             "state" : "translated",
             "value" : "Dimensione dell'estrazione"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Размер подборки"
+          }
         }
       }
     },
@@ -16251,6 +19769,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Estrazione in corso…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Собираем подборку…"
           }
         }
       }
@@ -16343,6 +19867,36 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "Estratto ogni giorno da %lld brani"
+                }
+              }
+            }
+          }
+        },
+        "ru" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Каждый день из %lld треков"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Каждый день из %lld треков"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Каждый день из %lld трека"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Каждый день из %lld трека"
                 }
               }
             }
@@ -16441,6 +19995,36 @@
               }
             }
           }
+        },
+        "ru" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Из треков %lld исполнителей, обновляется каждый день"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Из треков %lld исполнителей, обновляется каждый день"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Из треков %lld исполнителя, обновляется каждый день"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Из треков %lld исполнителя, обновляется каждый день"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -16468,6 +20052,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Estratti ogni giorno dai tuoi ingredienti"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Собираются каждый день из ваших ингредиентов"
           }
         }
       }
@@ -16498,6 +20088,12 @@
             "state" : "translated",
             "value" : "Titolo"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Название"
+          }
         }
       }
     },
@@ -16526,6 +20122,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Brano non trovato nella playlist"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Трек не найден в плейлисте"
           }
         }
       }
@@ -16556,6 +20158,12 @@
             "state" : "translated",
             "value" : "brani"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "треки"
+          }
         }
       }
     },
@@ -16585,6 +20193,12 @@
             "state" : "translated",
             "value" : "Brani"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Треки"
+          }
         }
       }
     },
@@ -16613,6 +20227,12 @@
             "state" : "translated",
             "value" : "Brani preferiti"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Любимые треки"
+          }
         }
       }
     },
@@ -16640,6 +20260,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Brani, album, artisti"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Треки, альбомы, исполнители"
           }
         }
       }
@@ -16670,6 +20296,12 @@
             "state" : "translated",
             "value" : "Tutti"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все"
+          }
         }
       }
     },
@@ -16697,6 +20329,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tutti gli ingredienti"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все ингредиенты"
           }
         }
       }
@@ -16726,6 +20364,12 @@
             "state" : "translated",
             "value" : "Tutti i brani escono allo stesso livello, in base ai loro dati ReplayGain. Quelli che non li hanno vengono regolati sul livello medio della libreria."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все треки звучат на одном уровне благодаря данным ReplayGain. Для треков без них берётся средний уровень медиатеки."
+          }
         }
       }
     },
@@ -16753,6 +20397,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tutti i brani · %lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все треки · %lld"
           }
         }
       }
@@ -16783,6 +20433,12 @@
             "state" : "translated",
             "value" : "Tutto"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Всё"
+          }
         }
       }
     },
@@ -16810,6 +20466,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mostra tutto di nuovo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показать все"
           }
         }
       }
@@ -16839,6 +20501,12 @@
             "state" : "translated",
             "value" : "Tutta la tua libreria, mescolata"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вся ваша медиатека вперемешку"
+          }
         }
       }
     },
@@ -16867,6 +20535,12 @@
             "state" : "translated",
             "value" : "Tutte le sezioni"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Все разделы"
+          }
         }
       }
     },
@@ -16894,6 +20568,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Un ascolto conta a metà del brano o dopo 4 minuti; il server lo invia ai servizi collegati."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прослушивание засчитывается после половины трека или через 4 минуты; сервер отправляет его в подключённые сервисы."
           }
         }
       }
@@ -16924,6 +20604,12 @@
             "state" : "translated",
             "value" : "Valido 5 minuti · lettere e cifre"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Действует 5 минут · буквы и цифры"
+          }
         }
       }
     },
@@ -16952,6 +20638,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Valore"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Значение"
           }
         }
       }
@@ -16982,6 +20674,12 @@
             "state" : "translated",
             "value" : "Conferma"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подтвердить"
+          }
         }
       }
     },
@@ -17009,6 +20707,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Versione"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Версия"
           }
         }
       }
@@ -17039,6 +20743,12 @@
             "state" : "translated",
             "value" : "Verde"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Зелёный"
+          }
         }
       }
     },
@@ -17067,6 +20777,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vuota"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пусто"
           }
         }
       }
@@ -17097,6 +20813,12 @@
             "state" : "translated",
             "value" : "Svuota"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Очистить"
+          }
         }
       }
     },
@@ -17125,6 +20847,12 @@
             "state" : "translated",
             "value" : "Svuota la cache di ascolto"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Очистить кэш прослушивания"
+          }
         }
       }
     },
@@ -17152,6 +20880,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Svuotare la cache di ascolto?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Очистить кэш прослушивания?"
           }
         }
       }
@@ -17182,6 +20916,12 @@
             "state" : "translated",
             "value" : "Viola"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фиолетовый"
+          }
         }
       }
     },
@@ -17210,6 +20950,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Volume"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Громкость"
           }
         }
       }
@@ -17240,6 +20986,12 @@
             "state" : "translated",
             "value" : "I tuoi ascolti"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваши прослушивания"
+          }
         }
       }
     },
@@ -17267,6 +21019,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "I tuoi preferiti"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваше избранное"
           }
         }
       }
@@ -17296,6 +21054,12 @@
             "state" : "translated",
             "value" : "I tuoi mix"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваши миксы"
+          }
         }
       }
     },
@@ -17324,6 +21088,12 @@
             "state" : "translated",
             "value" : "Le tue playlist"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваши плейлисты"
+          }
         }
       }
     },
@@ -17351,6 +21121,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "I tuoi prossimi ascolti non gli verranno più inviati."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новые прослушивания больше не будут туда отправляться."
           }
         }
       }
@@ -17381,6 +21157,12 @@
             "state" : "translated",
             "value" : "Il tuo account"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваш аккаунт"
+          }
         }
       }
     },
@@ -17409,6 +21191,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Il tuo token è su listenbrainz.org, menu del tuo profilo, «Settings». Scansiona questo codice per aprire la pagina sul telefono."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваш токен — на listenbrainz.org, в меню профиля, «Settings». Отсканируйте этот код, чтобы открыть страницу на телефоне."
           }
         }
       }
@@ -17439,6 +21227,12 @@
             "state" : "translated",
             "value" : "Il tuo mix"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваш микс"
+          }
         }
       }
     },
@@ -17468,6 +21262,12 @@
             "state" : "translated",
             "value" : "IL TUO MIX"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ВАШ МИКС"
+          }
         }
       }
     },
@@ -17495,6 +21295,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La tua musica in qualità studio, ovunque."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваша музыка в студийном качестве, где угодно."
           }
         }
       }
@@ -17524,6 +21330,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Il tuo server"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваш сервер"
           }
         }
       }

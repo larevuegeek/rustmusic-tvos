@@ -265,6 +265,10 @@ enum RMFamily: String {
     case brand = "Inter-Regular"
     /// Infos techniques (formats, durées) : chasse fixe.
     case mono = "JetBrainsMono-Regular"
+
+    /// La police utilisée. En russe, les textes passent en Inter : Sora n'a pas de cyrillique, et les
+    /// mots mêleraient deux polices.
+    var fontName: String { self == .text && appLanguage == "ru" ? RMFamily.brand.rawValue : rawValue }
 }
 
 enum RMWeight: CGFloat {
@@ -314,7 +318,7 @@ extension UIFont {
         if let cached = FontCache.uiFonts[key] { return cached }
         let wght: UInt32 = 0x7767_6874 // 'wght'
         let descriptor = UIFontDescriptor(fontAttributes: [
-            .name: family.rawValue,
+            .name: family.fontName,
             UIFontDescriptor.AttributeName(rawValue: kCTFontVariationAttribute as String): [wght: weight.rawValue],
         ])
         let font = UIFont(descriptor: descriptor, size: size)
